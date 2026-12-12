@@ -6,40 +6,40 @@
     <article class="person-detail">
       <tal:block metal:use-macro="person_header"></tal:block>
       <nav class="person-tabs">
-        <span class="active">Profile</span>
-        <a href="${base}people/${person['gramps_id']}/ancestors/">Ancestors <span class="tab-count">(${format(num_ancestors, ',')})</span></a>
-        <a href="${base}people/${person['gramps_id']}/descendants/">Descendants <span class="tab-count">(${format(num_descendants, ',')})</span></a>
-        <a tal:condition="num_pictures" href="${base}people/${person['gramps_id']}/pictures/">Pictures <span class="tab-count">(${format(num_pictures, ',')})</span></a>
-        <a tal:condition="num_more" href="${base}people/${person['gramps_id']}/more/">More</a>
-        <a tal:condition="'explore' not in excluded_pages" href="${base}explore/#focus=${person['gramps_id']}" class="tab-explore">Explore</a>
+        <span class="active">${_("Profile")}</span>
+        <a href="${base}people/${person['gramps_id']}/ancestors/">${_("Ancestors")} <span class="tab-count">(${fmt_num(num_ancestors)})</span></a>
+        <a href="${base}people/${person['gramps_id']}/descendants/">${_("Descendants")} <span class="tab-count">(${fmt_num(num_descendants)})</span></a>
+        <a tal:condition="num_pictures" href="${base}people/${person['gramps_id']}/pictures/">${_("Pictures")} <span class="tab-count">(${fmt_num(num_pictures)})</span></a>
+        <a tal:condition="num_more" href="${base}people/${person['gramps_id']}/more/">${_("More")}</a>
+        <a tal:condition="'explore' not in excluded_pages" href="${base}explore/#focus=${person['gramps_id']}" class="tab-explore">${_("Explore")}</a>
       </nav>
 
       <div class="profile-overview" tal:condition="father or mother or siblings or any(s['person'] for s in spouses) or children or person['external_links'] or occupations">
         <div tal:condition="father or mother or siblings or spouses or children">
           <section class="parents" tal:condition="father or mother">
-            <h3>Parents</h3>
+            <h3>${_("Parents")}</h3>
             <ul>
               <li tal:condition="father">
                 <a href="${base}people/${father['gramps_id']}/"
                    tal:attributes="class 'male' if father['gender'] == 1 else ('female' if father['gender'] == 0 else None)">${father['full_name']}</a>
                 <span class="years" tal:condition="father['birth_year'] or father['death_year']">(${father['birth_year'] or '?'}–${father['death_year'] or ''})</span>
-                <span class="ancestor-badge me" tal:condition="father['is_me']">me</span>
-                <span class="ancestor-badge" tal:condition="father['is_ancestor'] and not (is_me or is_ancestor)">ancestor</span>
-                <span class="ancestor-badge descendant" tal:condition="father['is_descendant']">descendant</span>
+                <span class="ancestor-badge me" tal:condition="father['is_me']">${_("me")}</span>
+                <span class="ancestor-badge" tal:condition="father['is_ancestor'] and not (is_me or is_ancestor)">${_("ancestor")}</span>
+                <span class="ancestor-badge descendant" tal:condition="father['is_descendant']">${_("descendant")}</span>
               </li>
               <li tal:condition="mother">
                 <a href="${base}people/${mother['gramps_id']}/"
                    tal:attributes="class 'male' if mother['gender'] == 1 else ('female' if mother['gender'] == 0 else None)">${mother['full_name']}</a>
                 <span class="years" tal:condition="mother['birth_year'] or mother['death_year']">(${mother['birth_year'] or '?'}–${mother['death_year'] or ''})</span>
-                <span class="ancestor-badge me" tal:condition="mother['is_me']">me</span>
-                <span class="ancestor-badge" tal:condition="mother['is_ancestor'] and not (is_me or is_ancestor)">ancestor</span>
-                <span class="ancestor-badge descendant" tal:condition="mother['is_descendant']">descendant</span>
+                <span class="ancestor-badge me" tal:condition="mother['is_me']">${_("me")}</span>
+                <span class="ancestor-badge" tal:condition="mother['is_ancestor'] and not (is_me or is_ancestor)">${_("ancestor")}</span>
+                <span class="ancestor-badge descendant" tal:condition="mother['is_descendant']">${_("descendant")}</span>
               </li>
             </ul>
           </section>
 
           <section class="siblings" tal:condition="siblings">
-            <h3>Siblings (${format(len(siblings), ',')})</h3>
+            <h3>${_('Siblings')} (${fmt_num(len(siblings))})</h3>
             <ul>
               <li tal:repeat="sibling siblings">
                 <tal:block tal:define="rel ('half-' if sibling['half_sibling'] else '') + ('brother' if sibling['gender'] == 1 else ('sister' if sibling['gender'] == 0 else 'sibling'))">
@@ -47,25 +47,25 @@
                      tal:attributes="class 'male' if sibling['gender'] == 1 else ('female' if sibling['gender'] == 0 else None)">${sibling['full_name']}</a>
                   <span class="years" tal:condition="sibling['birth_year'] or sibling['death_year']">(${sibling['birth_year'] or '?'}–${sibling['death_year'] or ''})</span>
                   <span class="years">${rel}</span>
-                  <span class="ancestor-badge me" tal:condition="sibling['is_me']">me</span>
-                  <span class="ancestor-badge" tal:condition="sibling['is_ancestor']">ancestor</span>
-                  <span class="ancestor-badge descendant" tal:condition="sibling['is_descendant']">descendant</span>
+                  <span class="ancestor-badge me" tal:condition="sibling['is_me']">${_("me")}</span>
+                  <span class="ancestor-badge" tal:condition="sibling['is_ancestor']">${_("ancestor")}</span>
+                  <span class="ancestor-badge descendant" tal:condition="sibling['is_descendant']">${_("descendant")}</span>
                 </tal:block>
               </li>
             </ul>
           </section>
 
           <section class="spouses" tal:condition="any(s['person'] for s in spouses)">
-            <h3>Relationships</h3>
+            <h3>${_("Relationships")}</h3>
             <ul>
               <tal:block tal:repeat="s spouses">
                 <li tal:condition="s['person']">
                   <a href="${base}people/${s['person']['gramps_id']}/"
                      tal:attributes="class 'male' if s['person']['gender'] == 1 else ('female' if s['person']['gender'] == 0 else None)">${s['person']['full_name']}</a>
-                  <span class="ancestor-badge me" tal:condition="s['person']['is_me']">me</span>
-                  <span class="ancestor-badge" tal:condition="s['person']['is_ancestor']">ancestor</span>
-                  <span class="ancestor-badge descendant" tal:condition="s['person']['is_descendant']">descendant</span>
-                  <span class="years" tal:condition="s['rel_type'] != 'Unknown'">${s['rel_type']}</span>
+                  <span class="ancestor-badge me" tal:condition="s['person']['is_me']">${_("me")}</span>
+                  <span class="ancestor-badge" tal:condition="s['person']['is_ancestor']">${_("ancestor")}</span>
+                  <span class="ancestor-badge descendant" tal:condition="s['person']['is_descendant']">${_("descendant")}</span>
+                  <span class="years" tal:condition="s['rel_type'] != 'Unknown'">${_(s['rel_type'])}</span>
                   <span class="years" tal:condition="s['marriage'] and s['marriage']['date']">
                     ${s['marriage']['date']}<span tal:condition="s['marriage']['place']">, ${s['marriage']['place']}</span>
                   </span>
@@ -75,15 +75,15 @@
           </section>
 
           <section class="children" tal:condition="children">
-            <h3>Children (${format(len(children), ',')})</h3>
+            <h3>${_('Children')} (${fmt_num(len(children))})</h3>
             <ul>
               <li tal:repeat="child children">
                 <a href="${base}people/${child['gramps_id']}/"
                    tal:attributes="class 'male' if child['gender'] == 1 else ('female' if child['gender'] == 0 else None)">${child['full_name']}</a>
                 <span class="years" tal:condition="child['birth_year'] or child['death_year']">(${child['birth_year'] or '?'}–${child['death_year'] or ''})</span>
-                <span class="ancestor-badge me" tal:condition="child['is_me']">me</span>
-                <span class="ancestor-badge" tal:condition="child['is_ancestor']">ancestor</span>
-                <span class="ancestor-badge descendant" tal:condition="child['is_descendant'] and not (is_me or is_descendant)">descendant</span>
+                <span class="ancestor-badge me" tal:condition="child['is_me']">${_("me")}</span>
+                <span class="ancestor-badge" tal:condition="child['is_ancestor']">${_("ancestor")}</span>
+                <span class="ancestor-badge descendant" tal:condition="child['is_descendant'] and not (is_me or is_descendant)">${_("descendant")}</span>
               </li>
             </ul>
           </section>
@@ -91,16 +91,16 @@
 
         <div>
           <div class="external-links" tal:condition="person['external_links']">
-            <h3>External links</h3>
+            <h3>${_("External links")}</h3>
             <ul>
               <li tal:repeat="link person['external_links']">
-                <a href="${link['url']}">${link['label']}</a>
+                <a href="${link['url']}">${_(link['label'])}</a>
               </li>
             </ul>
           </div>
 
           <div class="occupations" tal:condition="occupations">
-            <h3>Occupations</h3>
+            <h3>${_("Occupations")}</h3>
             <ul>
               <li tal:repeat="occ occupations">
                 ${occ['label']}
@@ -112,12 +112,12 @@
       </div>
 
       <section class="relation-path" tal:condition="relation_path">
-        <h2>How you're related</h2>
+        <h2>${_("How you're related")}</h2>
         <ol>
           <li tal:repeat="step relation_path"
               tal:attributes="class 'common-ancestor' if step['is_common_ancestor'] else None">
             <span class="path-hop">
-              <tal:block tal:condition="not step['link']">you</tal:block>
+              <tal:block tal:condition="not step['link']">${_("you")}</tal:block>
               <tal:block tal:condition="step['link']">
                 <span class="path-arrow">${'↑' if step['direction'] == 'up' else ('↓' if step['direction'] == 'down' else '⇄')}</span>
                 ${step['link']}
@@ -134,25 +134,25 @@
                  tal:attributes="class 'male' if p['gender'] == 1 else ('female' if p['gender'] == 0 else None)">${p['full_name']}</a>
               <span class="years" tal:condition="p['birth_year'] or p['death_year']">(${p['birth_year'] or '?'}–${p['death_year'] or ''})</span>
             </tal:block>
-            <span class="years" tal:condition="step['relation']">— your ${step['relation']}</span>
-            <span class="years" tal:condition="step['also_via']">(also via <tal:block tal:repeat="p step['also_via']"><tal:block tal:condition="not repeat.p.start"> and </tal:block><a href="${base}people/${p['gramps_id']}/">${p['full_name']}</a></tal:block>)</span>
+            <span class="years" tal:condition="step['relation']">— ${rel_text(step['relation'])}</span>
+            <span class="years" tal:condition="step['also_via']">${_("(also via")} <tal:block tal:repeat="p step['also_via']"><tal:block tal:condition="not repeat.p.start"> ${_("and")} </tal:block><a href="${base}people/${p['gramps_id']}/">${p['full_name']}</a></tal:block>)</span>
           </li>
         </ol>
       </section>
 
       <section class="events" tal:condition="events">
-        <h2>Life Events</h2>
+        <h2>${_("Life Events")}</h2>
         <tal:block tal:define="event_types sorted(set(e['type'] for e in events))">
           <div class="event-filters" tal:condition="len(event_types) > 1">
-            <button class="filter-btn active" data-filter="all" onclick="filterEvents(this)">All</button>
+            <button class="filter-btn active" data-filter="all" onclick="filterEvents(this)">${_("All")}</button>
             <button tal:repeat="et event_types" class="filter-btn"
                     tal:attributes="data-filter et"
-                    onclick="filterEvents(this)">${et}</button>
+                    onclick="filterEvents(this)">${_(et)}</button>
           </div>
         </tal:block>
         <table>
           <thead>
-            <tr><th>Date</th><th>Age</th><th>Event</th><th>Detail</th><th>Location</th></tr>
+            <tr><th>${_("Date")}</th><th>${_("Age")}</th><th>${_("Event")}</th><th>${_("Detail")}</th><th>${_("Location")}</th></tr>
           </thead>
           <tbody>
             <tr tal:repeat="event events" tal:attributes="data-type event['type']">
@@ -165,18 +165,18 @@
                   <tal:block tal:condition="has_age">${event['age']}</tal:block>
                 </td>
                 <td>
-                  <a href="${base}events/${event['url_slug']}/">${event['type']}</a>
-                  <a tal:condition="event['has_photo']" href="${base}events/${event['url_slug']}/" class="photo-icon" title="Has image">
+                  <a href="${base}events/${event['url_slug']}/">${_(event['type'])}</a>
+                  <a tal:condition="event['has_photo']" href="${base}events/${event['url_slug']}/" class="photo-icon" title="${_('Has image')}">
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="14" height="14" aria-hidden="true">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5H3.75A1.5 1.5 0 0 0 2.25 6v12a1.5 1.5 0 0 0 1.5 1.5Zm10.5-11.25h.008v.008h-.008V8.25Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z"/>
                     </svg>
                   </a>
-                  <span tal:condition="event['is_interesting']" class="tag-icon interesting" title="Interesting">
+                  <span tal:condition="event['is_interesting']" class="tag-icon interesting" title="${_('Interesting')}">
                     <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
                       <path fill-rule="evenodd" d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.006 5.404.434c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.434 2.082-5.005Z" clip-rule="evenodd"/>
                     </svg>
                   </span>
-                  <span tal:condition="event['is_conflict']" class="tag-icon conflict" title="Conflict">
+                  <span tal:condition="event['is_conflict']" class="tag-icon conflict" title="${_('Conflict')}">
                     <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
                       <path fill-rule="evenodd" d="M9.401 3.003c1.155-2 4.043-2 5.197 0l7.355 12.748c1.154 1.998-.29 4.5-2.599 4.5H4.645c-2.309 0-3.752-2.502-2.598-4.5L9.4 3.003ZM12 8.25a.75.75 0 0 1 .75.75v3.75a.75.75 0 0 1-1.5 0V9a.75.75 0 0 1 .75-.75Zm0 8.25a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z" clip-rule="evenodd"/>
                     </svg>
@@ -188,7 +188,7 @@
                       <a tal:condition="father"
                          href="${base}people/${father['gramps_id']}/"
                          tal:attributes="class 'male' if father['gender'] == 1 else ('female' if father['gender'] == 0 else None)">${father['full_name']}</a>
-                      <span tal:condition="father and mother"> and </span>
+                      <span tal:condition="father and mother"> ${_("and")} </span>
                       <a tal:condition="mother"
                          href="${base}people/${mother['gramps_id']}/"
                          tal:attributes="class 'male' if mother['gender'] == 1 else ('female' if mother['gender'] == 0 else None)">${mother['full_name']}</a>
@@ -215,16 +215,12 @@
       <div id="map" tal:condition="event_map_json != '[]'"></div>
 
       <section class="ancestors" tal:condition="len(generations) > 1">
-        <h2>Ancestors (${format(sum(len(g['people']) for g in generations[1:]), ',')})</h2>
+        <h2>${_('Ancestors')} (${fmt_num(sum(len(g['people']) for g in generations[1:]))})</h2>
         <div class="tree">
           <div tal:repeat="gen_group generations[1:]" class="generation">
             <h3>
-              <span tal:condition="gen_group['gen'] == 1">Parents</span>
-              <span tal:condition="gen_group['gen'] == 2">Grandparents</span>
-              <span tal:condition="gen_group['gen'] == 3">Great-grandparents</span>
-              <span tal:condition="gen_group['gen'] == 4">2nd great-grandparents</span>
-              <span tal:condition="gen_group['gen'] &gt; 4">${gen_group['gen'] - 2}th great-grandparents</span>
-              <span class="years">(${format(len(gen_group['people']), ',')} / ${format(2 ** gen_group['gen'], ',')})</span>
+              <span>${generation_label('ancestor', gen_group['gen'])}</span>
+              <span class="years">(${fmt_num(len(gen_group['people']))} / ${fmt_num(2 ** gen_group['gen'])})</span>
               <span tal:define="pct len(gen_group['people']) * 100 // (2 ** gen_group['gen'])"
                     tal:attributes="class ('years ' + ('pct-high' if pct >= 75 else ('pct-mid' if pct >= 50 else 'pct-low')))">
                 ${pct}%
@@ -259,16 +255,12 @@
       </section>
 
       <section class="descendants" tal:condition="descendant_generations">
-        <h2>Descendants (${format(sum(len(g['people']) for g in descendant_generations), ',')})</h2>
+        <h2>${_('Descendants')} (${fmt_num(sum(len(g['people']) for g in descendant_generations))})</h2>
         <div class="tree">
           <div tal:repeat="gen_group descendant_generations" class="generation">
             <h3>
-              <span tal:condition="gen_group['gen'] == 1">Children</span>
-              <span tal:condition="gen_group['gen'] == 2">Grandchildren</span>
-              <span tal:condition="gen_group['gen'] == 3">Great-grandchildren</span>
-              <span tal:condition="gen_group['gen'] == 4">2nd great-grandchildren</span>
-              <span tal:condition="gen_group['gen'] &gt; 4">${gen_group['gen'] - 2}th great-grandchildren</span>
-              <span class="years">(${format(len(gen_group['people']), ',')})</span>
+              <span>${generation_label('descendant', gen_group['gen'])}</span>
+              <span class="years">(${fmt_num(len(gen_group['people']))})</span>
             </h3>
             <ul>
               <li tal:repeat="person gen_group['people']">
@@ -277,9 +269,9 @@
                 <span class="years" tal:condition="person['birth_year'] or person['death_year']">
                   (${person['birth_year'] or '?'}–${person['death_year'] or ''})
                 </span>
-                <span class="ancestor-badge me" tal:condition="person['is_me']">me</span>
-                <span class="ancestor-badge" tal:condition="person['is_ancestor']">ancestor</span>
-                <span class="ancestor-badge descendant" tal:condition="person['is_descendant'] and not (is_me or is_descendant)">descendant</span>
+                <span class="ancestor-badge me" tal:condition="person['is_me']">${_("me")}</span>
+                <span class="ancestor-badge" tal:condition="person['is_ancestor']">${_("ancestor")}</span>
+                <span class="ancestor-badge descendant" tal:condition="person['is_descendant'] and not (is_me or is_descendant)">${_("descendant")}</span>
               </li>
             </ul>
           </div>
@@ -319,7 +311,7 @@
     }).addTo(map);
     var markers = points.map(function(p) {
       var marker = L.marker([p.lat, p.lon])
-        .bindPopup('<a href="' + p.url + '">' + p.name + '</a><br>' + p.types.join(', '));
+        .bindPopup('<a href="' + p.url + '">' + p.name + '</a><br>' + p.types.map(tt).join(', '));
       marker._data = p;
       return marker;
     });
@@ -329,7 +321,7 @@
         var p = marker._data;
         var types = filter === 'all' ? p.types : p.types.filter(function(t) { return t === filter; });
         if (types.length > 0) {
-          marker.setPopupContent('<a href="' + p.url + '">' + p.name + '</a><br>' + types.join(', '));
+          marker.setPopupContent('<a href="' + p.url + '">' + p.name + '</a><br>' + types.map(tt).join(', '));
           markerLayer.addLayer(marker);
         } else {
           markerLayer.removeLayer(marker);

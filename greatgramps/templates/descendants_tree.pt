@@ -5,12 +5,12 @@
   <div metal:fill-slot="content" tal:omit-tag="1">
     <tal:block metal:use-macro="person_header"></tal:block>
     <nav class="person-tabs">
-      <a href="${base}people/${person['gramps_id']}/">Profile</a>
-      <a href="${base}people/${person['gramps_id']}/ancestors/">Ancestors <span class="tab-count">(${format(num_ancestors, ',')})</span></a>
-      <span class="active">Descendants <span class="tab-count">(${format(num_descendants, ',')})</span></span>
-      <a tal:condition="num_pictures" href="${base}people/${person['gramps_id']}/pictures/">Pictures <span class="tab-count">(${format(num_pictures, ',')})</span></a>
-      <a tal:condition="num_more" href="${base}people/${person['gramps_id']}/more/">More</a>
-      <a tal:condition="'explore' not in excluded_pages" href="${base}explore/#focus=${person['gramps_id']}" class="tab-explore">Explore</a>
+      <a href="${base}people/${person['gramps_id']}/">${_("Profile")}</a>
+      <a href="${base}people/${person['gramps_id']}/ancestors/">${_("Ancestors")} <span class="tab-count">(${fmt_num(num_ancestors)})</span></a>
+      <span class="active">${_("Descendants")} <span class="tab-count">(${fmt_num(num_descendants)})</span></span>
+      <a tal:condition="num_pictures" href="${base}people/${person['gramps_id']}/pictures/">${_("Pictures")} <span class="tab-count">(${fmt_num(num_pictures)})</span></a>
+      <a tal:condition="num_more" href="${base}people/${person['gramps_id']}/more/">${_("More")}</a>
+      <a tal:condition="'explore' not in excluded_pages" href="${base}explore/#focus=${person['gramps_id']}" class="tab-explore">${_("Explore")}</a>
     </nav>
     <div class="pedigree-wrap">
       <div class="pedigree-chart" tal:attributes="style tree_grid_style">
@@ -25,7 +25,7 @@
             ${node['birth_year'] or '?'}–${node['death_year'] or ''}
           </span>
           <span class="pedigree-children" tal:condition="node['num_children']">
-            ${format(node['num_children'], ',')} child${'' if node['num_children'] == 1 else 'ren'}
+            ${fmt_num(node['num_children'])} child${'' if node['num_children'] == 1 else 'ren'}
           </span>
         </a>
       </div>
@@ -45,7 +45,7 @@
     }).addTo(map);
     points.forEach(function(p) {
       var peopleHtml = p.people.map(function(person) {
-        return '<a href="' + person.url + '">' + person.name + '</a>: ' + person.types.join(', ');
+        return '<a href="' + person.url + '">' + person.name + '</a>: ' + person.types.map(tt).join(', ');
       }).join('<br>');
       L.circleMarker([parseFloat(p.lat), parseFloat(p.lon)], {
         radius: Math.max(4, Math.min(14, 3 + p.people.length * 2)),

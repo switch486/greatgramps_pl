@@ -8,6 +8,7 @@ from gramps.gen.lib import AttributeType
 from gramps.gen.lib.eventtype import EventType
 from gramps.gen.utils.alive import probably_alive
 from gramps.gen.utils.place import conv_lat_lon
+from .i18n import _
 
 
 def event_url_slug(gramps_id):
@@ -69,7 +70,7 @@ def get_event(db, person, event_type):
 
 def primary_person(db, event):
     """The person whose own event this is (primary role), or None."""
-    for _, handle in db.find_backlink_handles(event.get_handle(), include_classes=['Person']):
+    for _unused, handle in db.find_backlink_handles(event.get_handle(), include_classes=['Person']):
         person = db.get_person_from_handle(handle)
         for eref in person.get_event_ref_list():
             if eref.get_reference_handle() == event.get_handle() and eref.get_role().is_primary():
@@ -184,7 +185,7 @@ def person_data(db, person):
         'gramps_id': person.get_gramps_id(),
         'given': name.get_first_name(),
         'surname': name.get_surname(),
-        'full_name': f'{name.get_first_name()} {name.get_surname()}'.strip() or '[Unknown]',
+        'full_name': f'{name.get_first_name()} {name.get_surname()}'.strip() or _('[Unknown]'),
         'birth_year': get_year(birth),
         'birth_date': birth_date,
         'birth_place': get_place_name(db, birth),
@@ -253,9 +254,9 @@ def format_date(date_obj):
     month = date_obj.get_month()
     day = date_obj.get_day()
     if day and month:
-        return f'{day} {MONTHS[month]} {year}'
+        return f'{day} {_(MONTHS[month])} {year}'
     if month:
-        return f'{MONTHS[month]} {year}'
+        return f'{_(MONTHS[month])} {year}'
     return str(year)
 
 
@@ -355,7 +356,7 @@ def get_all_events(db, person):
                 child_data = person_data(db, child)
                 events.append(_event_dict(
                     db, birth, birth_date,
-                    label='Child born',
+                    label=_('Child born'),
                     desc=child_data['full_name'],
                     desc_url=f'/people/{child.get_gramps_id()}/',
                     desc_gender=child.get_gender(),
@@ -1152,7 +1153,7 @@ def build_birthday_list(db):
         by_month.setdefault(month, []).append({'day': day, 'people': people})
 
     return [
-        {'month': month, 'month_name': MONTH_NAMES[month], 'days': days}
+        {'month': month, 'month_name': _(MONTH_NAMES[month]), 'days': days}
         for month, days in sorted(by_month.items())
     ]
 
@@ -1228,7 +1229,7 @@ def get_all_person_pictures(db, person, db_path):
             seen_media_ids.add(p['media_id'])
             pictures.append({**p, 'page_url': page_url, 'page_label': page_label, 'year': year})
 
-    _add(_collect_photos(db, person, db_path), f'/people/{person.get_gramps_id()}/', 'Profile', year=None)
+    _add(_collect_photos(db, person, db_path), f'/people/{person.get_gramps_id()}/', _('Profile'), year=None)
 
     for eref in person.get_event_ref_list():
         event = db.get_event_from_handle(eref.get_reference_handle())
@@ -1311,7 +1312,7 @@ def census_head_of_household(household_name, people):
         if any(' '.join(_name_tokens(full)) == target for _, _, full in names_of(p)):
             return p
     for p in people:
-        for given, surname, _ in names_of(p):
+        for given, surname, _unused in names_of(p):
             g = _name_tokens(given)
             if g and g[0] == first and (surname or '').lower() == last:
                 return p

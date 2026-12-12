@@ -3,7 +3,7 @@
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   </tal:block>
   <div metal:fill-slot="content" tal:omit-tag="1">
-    <h1>${year} Census <span class="years">${date}</span></h1>
+    <h1>${year} ${_('Census')} <span class="years">${date}</span></h1>
 
     <div id="census-map"></div>
     <div id="filters" class="event-filters"></div>
@@ -11,10 +11,10 @@
     <table class="events-table" id="census-table">
       <thead>
         <tr>
-          <th data-col="0" class="sortable sort-asc">Household</th>
-          <th data-col="1" class="sortable">Place</th>
-          <th data-col="2" class="sortable">First person</th>
-          <th data-col="3" class="sortable" data-numeric="1">People</th>
+          <th data-col="0" class="sortable sort-asc">${_("Household")}</th>
+          <th data-col="1" class="sortable">${_("Place")}</th>
+          <th data-col="2" class="sortable">${_("First person")}</th>
+          <th data-col="3" class="sortable" data-numeric="1">${_("People")}</th>
         </tr>
       </thead>
       <tbody>
@@ -27,7 +27,7 @@
                             data-event-url base + 'events/' + event['url_slug'] + '/'">
           <td>
             <a href="${base}events/${event['url_slug']}/">${event['household_name'] or event['gramps_id']}</a>
-            <a tal:condition="event['has_photo']" href="${base}events/${event['url_slug']}/" class="photo-icon" title="Has image">
+            <a tal:condition="event['has_photo']" href="${base}events/${event['url_slug']}/" class="photo-icon" title="${_('Has image')}">
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="14" height="14" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5H3.75A1.5 1.5 0 0 0 2.25 6v12a1.5 1.5 0 0 0 1.5 1.5Zm10.5-11.25h.008v.008h-.008V8.25Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z"/>
               </svg>
@@ -41,8 +41,8 @@
             <tal:block tal:condition="person">
               <a href="${base}people/${person['gramps_id']}/"
                  tal:attributes="class 'male' if person['gender'] == 1 else ('female' if person['gender'] == 0 else None)">${person['full_name']}</a>
-              <span class="ancestor-badge" tal:condition="person['gramps_id'] in ancestor_ids">ancestor</span>
-              <span class="ancestor-badge descendant" tal:condition="person['gramps_id'] in descendant_ids">descendant</span>
+              <span class="ancestor-badge" tal:condition="person['gramps_id'] in ancestor_ids">${_("ancestor")}</span>
+              <span class="ancestor-badge descendant" tal:condition="person['gramps_id'] in descendant_ids">${_("descendant")}</span>
             </tal:block>
           </td>
           <td class="census-people">
@@ -111,7 +111,7 @@
     }
 
     const ancestorBtn = document.createElement('button');
-    ancestorBtn.textContent = 'Ancestors';
+    ancestorBtn.textContent = tt('Ancestors');
     ancestorBtn.className = 'filter-btn toggle-btn';
     ancestorBtn.addEventListener('click', () => {
       ancestorOnly = !ancestorOnly;
@@ -122,7 +122,7 @@
     document.getElementById('filters').appendChild(ancestorBtn);
 
     const descendantBtn = document.createElement('button');
-    descendantBtn.textContent = 'Descendants';
+    descendantBtn.textContent = tt('Descendants');
     descendantBtn.className = 'filter-btn toggle-btn';
     descendantBtn.addEventListener('click', () => {
       descendantOnly = !descendantOnly;

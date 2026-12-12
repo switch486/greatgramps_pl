@@ -3,11 +3,11 @@
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   </tal:block>
   <div metal:fill-slot="content" tal:omit-tag="1">
-    <h1>${place['name']} <span class="place-type">${place['type']}</span></h1>
+    <h1>${place['name']} <span class="place-type">${_(place['type'])}</span></h1>
     <p class="place-enclosing" tal:condition="place['enclosing']">
       Part of
       <tal:block tal:repeat="enc place['enclosing']">
-        <a href="${base}places/${enc['gramps_id']}/">${enc['name']}</a><tal:block tal:condition="not repeat.enc.end"> &rsaquo; </tal:block>
+        <a href="${base}places/${enc['gramps_id']}/">${enc['name']}</a><tal:block tal:condition="not repeat.enc.end"> ${_("&rsaquo;")} </tal:block>
       </tal:block>
     </p>
 
@@ -19,42 +19,42 @@
     </p>
 
     <tal:block tal:condition="notes">
-      <h2>Notes</h2>
+      <h2>${_("Notes")}</h2>
       <pre class="event-note" tal:repeat="note notes">${note}</pre>
     </tal:block>
 
     <div id="map" tal:condition="has_map"></div>
 
     <section tal:condition="events">
-      <h2>Burials (${format(len(events), ',')})</h2>
-      <input type="search" id="people-search" placeholder="Search people…">
+      <h2>${_('Burials')} (${fmt_num(len(events))})</h2>
+      <input type="search" id="people-search" placeholder="${_('Search people…')}">
       <div id="filters" class="event-filters"></div>
       <table class="events-table" id="places-events-table">
         <thead>
           <tr>
-            <th data-col="0" class="sortable sort-asc">Year</th>
-            <th data-col="1" class="sortable">Event</th>
-            <th data-col="2" class="sortable">Person</th>
-            <th data-col="3" class="sortable">Find A Grave</th>
-            <th data-col="4" class="sortable" tal:condition="place['sub_places']">Place</th>
+            <th data-col="0" class="sortable sort-asc">${_("Year")}</th>
+            <th data-col="1" class="sortable">${_("Event")}</th>
+            <th data-col="2" class="sortable">${_("Person")}</th>
+            <th data-col="3" class="sortable">${_("Find A Grave")}</th>
+            <th data-col="4" class="sortable" tal:condition="place['sub_places']">${_("Place")}</th>
           </tr>
         </thead>
         <tbody>
           <tr tal:repeat="event events" data-type="${event['type']}">
             <td class="year">${event['year'] or ''}</td>
             <td>
-              <a href="${base}events/${event['url_slug']}/">${event['type']}</a>
-              <a tal:condition="event['has_photo']" href="${base}events/${event['url_slug']}/" class="photo-icon" title="Has image">
+              <a href="${base}events/${event['url_slug']}/">${_(event['type'])}</a>
+              <a tal:condition="event['has_photo']" href="${base}events/${event['url_slug']}/" class="photo-icon" title="${_('Has image')}">
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="14" height="14" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5H3.75A1.5 1.5 0 0 0 2.25 6v12a1.5 1.5 0 0 0 1.5 1.5Zm10.5-11.25h.008v.008h-.008V8.25Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z"/>
                 </svg>
               </a>
-              <span tal:condition="event['is_interesting']" class="tag-icon interesting" title="Interesting">
+              <span tal:condition="event['is_interesting']" class="tag-icon interesting" title="${_('Interesting')}">
                 <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
                   <path fill-rule="evenodd" d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.006 5.404.434c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.434 2.082-5.005Z" clip-rule="evenodd"/>
                 </svg>
               </span>
-              <span tal:condition="event['is_conflict']" class="tag-icon conflict" title="Conflict">
+              <span tal:condition="event['is_conflict']" class="tag-icon conflict" title="${_('Conflict')}">
                 <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
                   <path fill-rule="evenodd" d="M9.401 3.003c1.155-2 4.043-2 5.197 0l7.355 12.748c1.154 1.998-.29 4.5-2.599 4.5H4.645c-2.309 0-3.752-2.502-2.598-4.5L9.4 3.003ZM12 8.25a.75.75 0 0 1 .75.75v3.75a.75.75 0 0 1-1.5 0V9a.75.75 0 0 1 .75-.75Zm0 8.25a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z" clip-rule="evenodd"/>
                 </svg>
@@ -66,29 +66,29 @@
                       tal:define="person event['couple'][0]">
                   <a href="${base}people/${person['gramps_id']}/"
                      tal:attributes="class 'male' if person['gender'] == 1 else ('female' if person['gender'] == 0 else None)">${person['full_name']}</a>
-                  <span class="ancestor-badge" tal:condition="person['gramps_id'] in ancestor_ids">ancestor</span>
-                  <span class="ancestor-badge descendant" tal:condition="person['gramps_id'] in descendant_ids">descendant</span>
+                  <span class="ancestor-badge" tal:condition="person['gramps_id'] in ancestor_ids">${_("ancestor")}</span>
+                  <span class="ancestor-badge descendant" tal:condition="person['gramps_id'] in descendant_ids">${_("descendant")}</span>
                 </span>
-                <span tal:condition="event['couple'][0] and event['couple'][1]"> &amp; </span>
+                <span tal:condition="event['couple'][0] and event['couple'][1]"> ${_("&amp;")} </span>
                 <span tal:condition="event['couple'][1]"
                       tal:define="person event['couple'][1]">
                   <a href="${base}people/${person['gramps_id']}/"
                      tal:attributes="class 'male' if person['gender'] == 1 else ('female' if person['gender'] == 0 else None)">${person['full_name']}</a>
-                  <span class="ancestor-badge" tal:condition="person['gramps_id'] in ancestor_ids">ancestor</span>
-                  <span class="ancestor-badge descendant" tal:condition="person['gramps_id'] in descendant_ids">descendant</span>
+                  <span class="ancestor-badge" tal:condition="person['gramps_id'] in ancestor_ids">${_("ancestor")}</span>
+                  <span class="ancestor-badge descendant" tal:condition="person['gramps_id'] in descendant_ids">${_("descendant")}</span>
                 </span>
               </span>
               <span tal:condition="not event['couple']">
                 <span tal:repeat="person event['people']">
                   <a href="${base}people/${person['gramps_id']}/"
                      tal:attributes="class 'male' if person['gender'] == 1 else ('female' if person['gender'] == 0 else None)">${person['full_name']}</a>
-                  <span class="ancestor-badge" tal:condition="person['gramps_id'] in ancestor_ids">ancestor</span>
-                  <span class="ancestor-badge descendant" tal:condition="person['gramps_id'] in descendant_ids">descendant</span>
+                  <span class="ancestor-badge" tal:condition="person['gramps_id'] in ancestor_ids">${_("ancestor")}</span>
+                  <span class="ancestor-badge descendant" tal:condition="person['gramps_id'] in descendant_ids">${_("descendant")}</span>
                 </span>
               </span>
             </td>
             <td>
-              <a tal:condition="event['grave_url']" href="${event['grave_url']}">Find a Grave</a>
+              <a tal:condition="event['grave_url']" href="${event['grave_url']}">${_("Find a Grave")}</a>
             </td>
             <td tal:condition="place['sub_places']">
               <a tal:condition="event['sub_place']"
@@ -100,11 +100,11 @@
     </section>
 
     <section tal:condition="place['sub_places']">
-      <h2>Places within ${place['name']}</h2>
+      <h2>${_('Places within %(name)s') % {'name': place['name']}}</h2>
       <ul>
         <li tal:repeat="sub place['sub_places']">
           <a href="${base}places/${sub['gramps_id']}/">${sub['name']}</a>
-          <span class="place-type">${sub['type']}</span>
+          <span class="place-type">${_(sub['type'])}</span>
         </li>
       </ul>
     </section>

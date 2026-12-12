@@ -3,19 +3,19 @@
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   </tal:block>
   <div metal:fill-slot="content" tal:omit-tag="1">
-    <h1>Cemeteries</h1>
+    <h1>${_("Cemeteries")}</h1>
 
     <div id="map"></div>
 
-    <input type="search" id="search" placeholder="Search cemeteries…">
+    <input type="search" id="search" placeholder="${_('Search cemeteries…')}">
     <div id="filters" class="event-filters"></div>
     <p id="count"></p>
     <table id="cemeteries-table" class="events-table">
       <thead>
         <tr>
-          <th data-col="0" class="sortable sort-asc">Cemetery</th>
-          <th data-col="1" class="sortable">Place</th>
-          <th data-col="2" class="sortable">Burials</th>
+          <th data-col="0" class="sortable sort-asc">${_("Cemetery")}</th>
+          <th data-col="1" class="sortable">${_("Place")}</th>
+          <th data-col="2" class="sortable">${_("Burials")}</th>
         </tr>
       </thead>
       <tbody>
@@ -77,7 +77,7 @@
     const total = rows.length;
 
     function updateCount(visible) {
-      countEl.textContent = visible === total ? `$${total.toLocaleString()} cemeteries` : `$${visible.toLocaleString()} of $${total.toLocaleString()} cemeteries`;
+      countEl.textContent = visible === total ? `$${total.toLocaleString()} $${ttn('cemetery', 'cemeteries', total)}` : `$${visible.toLocaleString()} $${tt('of')} $${total.toLocaleString()} $${ttn('cemetery', 'cemeteries', total)}`;
     }
 
     let ancestorsOnly = false;

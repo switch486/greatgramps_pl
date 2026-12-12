@@ -1,15 +1,15 @@
 <div metal:use-macro="layout">
   <div metal:fill-slot="content" tal:omit-tag="1">
-    <h1>${surname} <span class="years">(${format(len(people), ',')})</span></h1>
-    <input type="search" id="search" placeholder="Search…">
+    <h1>${surname} <span class="years">(${fmt_num(len(people))})</span></h1>
+    <input type="search" id="search" placeholder="${_('Search…')}">
     <div id="filters" class="event-filters"></div>
     <p id="count"></p>
     <table id="people-table">
       <thead>
         <tr>
-          <th data-col="0" class="sortable sort-asc">Name</th>
-          <th data-col="1" class="sortable">Born</th>
-          <th data-col="2" class="sortable">Died</th>
+          <th data-col="0" class="sortable sort-asc">${_("Name")}</th>
+          <th data-col="1" class="sortable">${_("Born")}</th>
+          <th data-col="2" class="sortable">${_("Died")}</th>
         </tr>
       </thead>
       <tbody>
@@ -24,10 +24,10 @@
           <td data-val="${person['full_name']}">
             <a href="${base}people/${person['gramps_id']}/"
                tal:attributes="class 'male' if person['gender'] == 1 else ('female' if person['gender'] == 0 else None)">${person['full_name']}</a>
-            <span class="ancestor-badge by-marriage" tal:condition="person['married_name']">married name</span>
-            <span class="ancestor-badge me" tal:condition="person['is_me']">me</span>
-            <span class="ancestor-badge" tal:condition="person['is_ancestor']">ancestor</span>
-            <span class="ancestor-badge descendant" tal:condition="person['is_descendant']">descendant</span>
+            <span class="ancestor-badge by-marriage" tal:condition="person['married_name']">${_("married name")}</span>
+            <span class="ancestor-badge me" tal:condition="person['is_me']">${_("me")}</span>
+            <span class="ancestor-badge" tal:condition="person['is_ancestor']">${_("ancestor")}</span>
+            <span class="ancestor-badge descendant" tal:condition="person['is_descendant']">${_("descendant")}</span>
           </td>
           <td class="year" data-val="${person['birth_year'] or ''}">${person['birth_year'] or ''}</td>
           <td class="year" data-val="${person['death_year'] or ''}">${person['death_year'] or ''}</td>
@@ -123,12 +123,12 @@
     }) : null;
     if (maleBtn) filtersEl.appendChild(maleBtn);
     if (femaleBtn) filtersEl.appendChild(femaleBtn);
-    const marriedBtn = hasMarried ? makeToggle('Married name', btn => {
+    const marriedBtn = hasMarried ? makeToggle(tt('Married name'), btn => {
       marriedOnly = !marriedOnly;
       if (marriedOnly) { birthOnly = false; birthBtn && birthBtn.classList.remove('active'); }
       btn.classList.toggle('active', marriedOnly);
     }) : null;
-    const birthBtn = hasBirth ? makeToggle('Birth name', btn => {
+    const birthBtn = hasBirth ? makeToggle(tt('Birth name'), btn => {
       birthOnly = !birthOnly;
       if (birthOnly) { marriedOnly = false; marriedBtn && marriedBtn.classList.remove('active'); }
       btn.classList.toggle('active', birthOnly);

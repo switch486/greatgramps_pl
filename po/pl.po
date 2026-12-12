@@ -1,0 +1,847 @@
+# Polish translation of greatgramps.
+msgid ""
+msgstr ""
+"Project-Id-Version: greatgramps\n"
+"Language: pl\n"
+"Language-Team: Polish\n"
+"Last-Translator: greatgramps contributors\n"
+"PO-Revision-Date: 2026-12-12 12:00+0100\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+
+#: greatgramps/templates/event.pt
+msgid "%(name)s on findagrave.com"
+msgstr "%(name)s na findagrave.com"
+
+#: greatgramps/build.py
+msgid "%(type)s of %(name)s"
+msgstr "%(type)s: %(name)s"
+
+#: greatgramps/templates/cemetery_place.pt greatgramps/templates/events.pt greatgramps/templates/place.pt
+msgid "&amp;"
+msgstr "&amp;"
+
+#: greatgramps/templates/cemetery_place.pt greatgramps/templates/place.pt
+msgid "&rsaquo;"
+msgstr "&rsaquo;"
+
+#: greatgramps/templates/person.pt
+msgid "(also via"
+msgstr "(także przez"
+
+#: greatgramps/gramps_data.py greatgramps/templates/person_header.pt runtime label
+msgid "[Unknown]"
+msgstr "[nieznany]"
+
+#: greatgramps/templates/ancestor_records.pt greatgramps/templates/census_records.pt
+msgid "A"
+msgstr "A"
+
+#: greatgramps/templates/census.pt greatgramps/templates/person.pt greatgramps/templates/person_header.pt
+msgid "Age"
+msgstr "Wiek"
+
+#: greatgramps/templates/marriage.pt
+msgid "Age at marriage"
+msgstr "Wiek przy ślubie"
+
+#: greatgramps/templates/event.pt
+msgid "aged %(age)s"
+msgstr "w wieku %(age)s lat"
+
+#: greatgramps/templates/person.pt
+msgid "All"
+msgstr "Wszystkie"
+
+#: runtime label
+msgid "Also Known As"
+msgstr "Znany także jako"
+
+#: greatgramps/templates/birthdays.pt greatgramps/templates/cemetery_place.pt greatgramps/templates/census.pt greatgramps/templates/census_year.pt greatgramps/templates/event.pt greatgramps/templates/mar
+msgid "ancestor"
+msgstr "przodek"
+
+#: greatgramps/build.py greatgramps/templates/ancestor_records.pt
+msgid "Ancestor Records"
+msgstr "Rekordy przodków"
+
+#: greatgramps/build.py
+msgid "Ancestor Tree"
+msgstr "Drzewo przodków"
+
+#: runtime label
+msgid "Ancestor tree"
+msgstr "Drzewo przodków"
+
+#: greatgramps/templates/descendants_tree.pt greatgramps/templates/index.pt greatgramps/templates/more.pt greatgramps/templates/person.pt greatgramps/templates/pictures.pt greatgramps/templates/tree.pt p
+msgid "Ancestors"
+msgstr "Przodkowie"
+
+#: greatgramps/templates/index.pt
+msgid "ancestors"
+msgstr "przodkowie"
+
+#: greatgramps/templates/ancestor_records.pt runtime label
+msgid "Ancestry"
+msgstr "Ancestry"
+
+#: greatgramps/templates/event.pt greatgramps/templates/marriage.pt greatgramps/templates/person.pt greatgramps/templates/person_header.pt
+msgid "and"
+msgstr "i"
+
+#: runtime label
+msgid "Apr"
+msgstr "kwi"
+
+#: runtime label
+msgid "April"
+msgstr "kwiecień"
+
+#: greatgramps/templates/more.pt
+msgid "Attributes"
+msgstr "Atrybuty"
+
+#: runtime label
+msgid "Aug"
+msgstr "sie"
+
+#: runtime label
+msgid "August"
+msgstr "sierpień"
+
+#: greatgramps/templates/explore.pt
+msgid "Back to %(name)s"
+msgstr "Powrót do: %(name)s"
+
+#: greatgramps/templates/ancestor_records.pt runtime label
+msgid "Baptism"
+msgstr "Chrzest"
+
+#: greatgramps/templates/ancestor_records.pt runtime label
+msgid "Birth"
+msgstr "Narodziny"
+
+#: page script runtime label
+msgid "Birth name"
+msgstr "Nazwisko rodowe"
+
+#: greatgramps/build.py greatgramps/templates/birthdays.pt runtime label
+msgid "Birthdays"
+msgstr "Urodziny"
+
+#: greatgramps/i18n.py greatgramps/templates/index.pt
+msgid "Births"
+msgstr "Urodzenia"
+
+#: greatgramps/templates/census.pt greatgramps/templates/marriage.pt greatgramps/templates/search.pt greatgramps/templates/surname.pt
+msgid "Born"
+msgstr "Urodzony"
+
+#: runtime label
+msgid "Borough"
+msgstr "Dzielnica"
+
+#: runtime label
+msgid "Building"
+msgstr "Budynek"
+
+#: greatgramps/templates/ancestor_records.pt runtime label
+msgid "Burial"
+msgstr "Pochówek"
+
+#: greatgramps/templates/cemeteries.pt greatgramps/templates/cemetery_place.pt
+msgid "Burials"
+msgstr "Pochówki"
+
+#: runtime label
+msgid "Call Name"
+msgstr "Imię używane"
+
+#: greatgramps/build.py greatgramps/templates/cemeteries.pt runtime label
+msgid "Cemeteries"
+msgstr "Cmentarze"
+
+#: page script
+msgid "cemeteries"
+msgstr "cmentarze"
+
+#: greatgramps/templates/cemeteries.pt runtime label
+msgid "Cemetery"
+msgstr "Cmentarz"
+
+#: page script
+msgid "cemetery"
+msgid_plural "cemeteries"
+msgstr[0] "cmentarz"
+msgstr[1] "cmentarze"
+msgstr[2] "cmentarzy"
+
+#: greatgramps/build.py greatgramps/templates/census_year.pt runtime label
+msgid "Census"
+msgstr "Spis"
+
+#: greatgramps/build.py greatgramps/templates/census_index.pt greatgramps/templates/census_records.pt
+msgid "Census Records"
+msgstr "Rekordy spisów"
+
+#: page script
+msgid "Centre the tree on"
+msgstr "Wyśrodkuj drzewo na"
+
+#: page script
+msgid "child"
+msgstr "dziecko"
+
+#: greatgramps/gramps_data.py runtime label
+msgid "Child born"
+msgstr "Narodziny dziecka"
+
+#: greatgramps/templates/event.pt greatgramps/templates/marriage.pt greatgramps/templates/person.pt greatgramps/templates/search.pt
+msgid "Children"
+msgstr "Dzieci"
+
+#: page script
+msgid "children"
+msgstr "dzieci"
+
+#: runtime label
+msgid "Church"
+msgstr "Kościół"
+
+#: runtime label
+msgid "City"
+msgstr "Miasto"
+
+#: runtime label
+msgid "Civil union"
+msgstr "Związek partnerski"
+
+#: greatgramps/templates/person_header.pt
+msgid "common ancestor"
+msgid_plural "common ancestors"
+msgstr[0] "wspólny przodek"
+msgstr[1] "wspólni przodkowie"
+msgstr[2] "wspólnych przodków"
+
+#: runtime label
+msgid "Confirmation"
+msgstr "Bierzmowanie"
+
+#: greatgramps/templates/cemetery_place.pt greatgramps/templates/census.pt greatgramps/templates/event.pt greatgramps/templates/events.pt greatgramps/templates/person.pt greatgramps/templates/place.pt gr
+msgid "Conflict"
+msgstr "Konflikt"
+
+#: runtime label
+msgid "Country"
+msgstr "Kraj"
+
+#: runtime label
+msgid "County"
+msgstr "Powiat"
+
+#: runtime label
+msgid "Cremation"
+msgstr "Kremacja"
+
+#: greatgramps/templates/census.pt greatgramps/templates/census_index.pt greatgramps/templates/event.pt greatgramps/templates/marriage.pt greatgramps/templates/person.pt
+msgid "Date"
+msgstr "Data"
+
+#: greatgramps/templates/ancestor_records.pt runtime label
+msgid "Death"
+msgstr "Śmierć"
+
+#: runtime label
+msgid "Dec"
+msgstr "gru"
+
+#: greatgramps/templates/birthdays.pt greatgramps/templates/person_header.pt
+msgid "deceased"
+msgstr "zmarły"
+
+#: greatgramps/templates/census_records.pt runtime label
+msgid "Deceased"
+msgstr "Zmarły"
+
+#: runtime label
+msgid "December"
+msgstr "grudzień"
+
+#: runtime label
+msgid "Department"
+msgstr "Departament"
+
+#: greatgramps/templates/birthdays.pt greatgramps/templates/cemetery_place.pt greatgramps/templates/census.pt greatgramps/templates/census_year.pt greatgramps/templates/event.pt greatgramps/templates/mar
+msgid "descendant"
+msgstr "potomek"
+
+#: greatgramps/build.py
+msgid "Descendant Tree"
+msgstr "Drzewo potomków"
+
+#: runtime label
+msgid "Descendant tree"
+msgstr "Drzewo potomków"
+
+#: greatgramps/templates/descendants_tree.pt greatgramps/templates/index.pt greatgramps/templates/more.pt greatgramps/templates/person.pt greatgramps/templates/pictures.pt greatgramps/templates/tree.pt p
+msgid "Descendants"
+msgstr "Potomkowie"
+
+#: greatgramps/templates/index.pt
+msgid "descendants"
+msgstr "potomkowie"
+
+#: greatgramps/templates/event.pt greatgramps/templates/marriage.pt
+msgid "Description"
+msgstr "Opis"
+
+#: greatgramps/templates/person.pt
+msgid "Detail"
+msgstr "Szczegóły"
+
+#: greatgramps/templates/marriage.pt greatgramps/templates/search.pt greatgramps/templates/surname.pt
+msgid "Died"
+msgstr "Zmarł"
+
+#: greatgramps/templates/person_header.pt
+msgid "died in %(year)s aged %(age)s"
+msgstr "zm. %(year)s, w wieku %(age)s lat"
+
+#: runtime label
+msgid "District"
+msgstr "Okręg"
+
+#: runtime label
+msgid "Divorce"
+msgstr "Rozwód"
+
+#: runtime label
+msgid "Education"
+msgstr "Wykształcenie"
+
+#: greatgramps/templates/places.pt
+msgid "Enclosed by"
+msgstr "Położony w"
+
+#: greatgramps/templates/cemetery_place.pt greatgramps/templates/events.pt greatgramps/templates/person.pt greatgramps/templates/place.pt
+msgid "Event"
+msgstr "Zdarzenie"
+
+#: greatgramps/build.py greatgramps/templates/events.pt greatgramps/templates/place.pt greatgramps/templates/places.pt greatgramps/templates/search.pt runtime label
+msgid "Events"
+msgstr "Zdarzenia"
+
+#: greatgramps/templates/index.pt
+msgid "events"
+msgstr "zdarzenia"
+
+#: greatgramps/build.py greatgramps/templates/descendants_tree.pt greatgramps/templates/explore.pt greatgramps/templates/more.pt greatgramps/templates/person.pt greatgramps/templates/pictures.pt greatgra
+msgid "Explore"
+msgstr "Eksploruj"
+
+#: greatgramps/templates/person.pt
+msgid "External links"
+msgstr "Linki zewnętrzne"
+
+#: greatgramps/templates/census.pt
+msgid "Family"
+msgstr "Rodzina"
+
+#: greatgramps/build.py
+msgid "Family Tree"
+msgstr "Drzewo genealogiczne"
+
+#: greatgramps/templates/layout.pt
+msgid "family tree website generated by"
+msgstr "strona drzewa genealogicznego wygenerowana przez"
+
+#: runtime label
+msgid "Farm"
+msgstr "Gospodarstwo"
+
+#: greatgramps/templates/ancestor_records.pt greatgramps/templates/marriage.pt
+msgid "Father"
+msgstr "Ojciec"
+
+#: runtime label
+msgid "Feb"
+msgstr "lut"
+
+#: runtime label
+msgid "February"
+msgstr "luty"
+
+#: greatgramps/templates/ancestor_records.pt greatgramps/templates/cemetery_place.pt greatgramps/templates/event.pt greatgramps/templates/events.pt greatgramps/templates/place.pt runtime label
+msgid "Find a Grave"
+msgstr "Find a Grave"
+
+#: greatgramps/templates/cemetery_place.pt
+msgid "Find A Grave"
+msgstr "Find a Grave"
+
+#: greatgramps/templates/census_year.pt
+msgid "First person"
+msgstr "Pierwsza osoba"
+
+#: greatgramps/templates/ancestor_records.pt
+msgid "G"
+msgstr "G"
+
+#: greatgramps/templates/search.pt
+msgid "Gender"
+msgstr "Płeć"
+
+#: runtime label
+msgid "Graduation"
+msgstr "Ukończenie szkoły"
+
+#: runtime label
+msgid "Hamlet"
+msgstr "Przysiółek"
+
+#: greatgramps/templates/cemetery_place.pt greatgramps/templates/census_year.pt greatgramps/templates/events.pt greatgramps/templates/person.pt greatgramps/templates/place.pt page script
+msgid "Has image"
+msgstr "Ma zdjęcie"
+
+#: page script
+msgid "Hide children"
+msgstr "Ukryj dzieci"
+
+#: page script
+msgid "Hide parents"
+msgstr "Ukryj rodziców"
+
+#: runtime label
+msgid "Home"
+msgstr "Start"
+
+#: runtime label
+msgid "Hourglass tree"
+msgstr "Drzewo klepsydrowe"
+
+#: greatgramps/templates/census_year.pt
+msgid "Household"
+msgstr "Gospodarstwo domowe"
+
+#: greatgramps/templates/person.pt
+msgid "How you're related"
+msgstr "Pokrewieństwo"
+
+#: greatgramps/templates/cemetery_place.pt greatgramps/templates/census.pt greatgramps/templates/event.pt greatgramps/templates/events.pt greatgramps/templates/person.pt greatgramps/templates/place.pt gr
+msgid "Interesting"
+msgstr "Ciekawe"
+
+#: runtime label
+msgid "Jan"
+msgstr "sty"
+
+#: runtime label
+msgid "January"
+msgstr "styczeń"
+
+#: runtime label
+msgid "Jul"
+msgstr "lip"
+
+#: runtime label
+msgid "July"
+msgstr "lipiec"
+
+#: greatgramps/templates/explore.pt
+msgid "Jump to a person…"
+msgstr "Przejdź do osoby…"
+
+#: runtime label
+msgid "Jun"
+msgstr "cze"
+
+#: runtime label
+msgid "June"
+msgstr "czerwiec"
+
+#: greatgramps/templates/person.pt
+msgid "Life Events"
+msgstr "Zdarzenia życiowe"
+
+#: greatgramps/templates/birthdays.pt greatgramps/templates/person_header.pt
+msgid "living"
+msgstr "żyjący"
+
+#: page script
+msgid "Living"
+msgstr "Żyjący"
+
+#: runtime label
+msgid "Locality"
+msgstr "Miejscowość"
+
+#: greatgramps/templates/person.pt
+msgid "Location"
+msgstr "Lokalizacja"
+
+#: greatgramps/templates/index.pt
+msgid "Map"
+msgstr "Mapa"
+
+#: runtime label
+msgid "Mar"
+msgstr "mar"
+
+#: runtime label
+msgid "March"
+msgstr "marzec"
+
+#: greatgramps/templates/ancestor_records.pt runtime label
+msgid "Marriage"
+msgstr "Małżeństwo"
+
+#: greatgramps/templates/census.pt page script runtime label
+msgid "Married"
+msgstr "Małżeństwo"
+
+#: greatgramps/templates/surname.pt
+msgid "married name"
+msgstr "nazwisko po ślubie"
+
+#: page script runtime label
+msgid "Married name"
+msgstr "Nazwisko po ślubie"
+
+#: runtime label
+msgid "May"
+msgstr "maj"
+
+#: greatgramps/templates/person.pt greatgramps/templates/surname.pt
+msgid "me"
+msgstr "ja"
+
+#: runtime label
+msgid "Me"
+msgstr "Ja"
+
+#: runtime label
+msgid "Military service"
+msgstr "Służba wojskowa"
+
+#: greatgramps/build.py greatgramps/templates/descendants_tree.pt greatgramps/templates/more.pt greatgramps/templates/person.pt greatgramps/templates/pictures.pt greatgramps/templates/tree.pt
+msgid "More"
+msgstr "Więcej"
+
+#: greatgramps/templates/ancestor_records.pt greatgramps/templates/marriage.pt
+msgid "Mother"
+msgstr "Matka"
+
+#: greatgramps/templates/census_records.pt
+msgid "Multiple records for this year"
+msgstr "Wiele zapisów z tego roku"
+
+#: runtime label
+msgid "Municipality"
+msgstr "Gmina"
+
+#: runtime label
+msgid "My tree"
+msgstr "Moje drzewo"
+
+#: greatgramps/templates/ancestor_records.pt greatgramps/templates/census.pt greatgramps/templates/census_records.pt greatgramps/templates/marriage.pt greatgramps/templates/search.pt greatgramps/template
+msgid "Name"
+msgstr "Imię i nazwisko"
+
+#: runtime label
+msgid "Neighborhood"
+msgstr "Dzielnica"
+
+#: runtime label
+msgid "Nickname"
+msgstr "Pseudonim"
+
+#: greatgramps/templates/census_records.pt page script
+msgid "No image"
+msgstr "Brak zdjęcia"
+
+#: greatgramps/templates/census_records.pt runtime label
+msgid "Not yet born"
+msgstr "Jeszcze nie urodzony"
+
+#: greatgramps/templates/cemetery_place.pt greatgramps/templates/census.pt greatgramps/templates/event.pt greatgramps/templates/marriage.pt greatgramps/templates/more.pt greatgramps/templates/place.pt
+msgid "Notes"
+msgstr "Notatki"
+
+#: runtime label
+msgid "Nov"
+msgstr "lis"
+
+#: runtime label
+msgid "November"
+msgstr "listopad"
+
+#: runtime label
+msgid "Number"
+msgstr "Numer"
+
+#: runtime label
+msgid "Occupation"
+msgstr "Zawód"
+
+#: greatgramps/templates/person.pt
+msgid "Occupations"
+msgstr "Zawody"
+
+#: runtime label
+msgid "Oct"
+msgstr "paź"
+
+#: runtime label
+msgid "October"
+msgstr "październik"
+
+#: page script
+msgid "of"
+msgstr "z"
+
+#: greatgramps/build.py
+msgid "Page not found"
+msgstr "Nie znaleziono strony"
+
+#: greatgramps/templates/person.pt
+msgid "Parents"
+msgstr "Rodzice"
+
+#: runtime label
+msgid "Parish"
+msgstr "Parafia"
+
+#: greatgramps/templates/census.pt page script runtime label
+msgid "Partners"
+msgstr "Partnerzy"
+
+#: greatgramps/templates/index.pt
+msgid "PDF charts"
+msgstr "Wykresy PDF"
+
+#: greatgramps/build.py greatgramps/templates/census.pt greatgramps/templates/census_index.pt greatgramps/templates/census_year.pt greatgramps/templates/event.pt greatgramps/templates/place.pt greatgramp
+msgid "People"
+msgstr "Osoby"
+
+#: greatgramps/templates/index.pt
+msgid "people"
+msgstr "osoby"
+
+#: greatgramps/templates/cemetery_place.pt greatgramps/templates/events.pt
+msgid "Person"
+msgstr "Osoba"
+
+#: greatgramps/build.py greatgramps/templates/descendants_tree.pt greatgramps/templates/more.pt greatgramps/templates/person.pt greatgramps/templates/pictures.pt greatgramps/templates/tree.pt
+msgid "Pictures"
+msgstr "Zdjęcia"
+
+#: greatgramps/templates/cemeteries.pt greatgramps/templates/cemetery_place.pt greatgramps/templates/census.pt greatgramps/templates/census_year.pt greatgramps/templates/event.pt greatgramps/templates/ev
+msgid "Place"
+msgstr "Miejsce"
+
+#: greatgramps/build.py greatgramps/templates/places.pt runtime label
+msgid "Places"
+msgstr "Miejsca"
+
+#: greatgramps/templates/index.pt
+msgid "places"
+msgstr "miejsca"
+
+#: greatgramps/templates/cemetery_place.pt greatgramps/templates/place.pt
+msgid "Places within %(name)s"
+msgstr "Miejsca w %(name)s"
+
+#: runtime label
+msgid "Probate"
+msgstr "Rozliczenie spadku"
+
+#: greatgramps/gramps_data.py greatgramps/templates/descendants_tree.pt greatgramps/templates/more.pt greatgramps/templates/person.pt greatgramps/templates/pictures.pt greatgramps/templates/tree.pt runti
+msgid "Profile"
+msgstr "Profil"
+
+#: runtime label
+msgid "Province"
+msgstr "Województwo"
+
+#: greatgramps/templates/census_index.pt
+msgid "Records"
+msgstr "Rekordy"
+
+#: greatgramps/templates/index.pt
+msgid "records"
+msgstr "rekordy"
+
+#: runtime label
+msgid "Region"
+msgstr "Region"
+
+#: greatgramps/templates/census.pt greatgramps/templates/event.pt greatgramps/templates/marriage.pt
+msgid "Relation"
+msgstr "Pokrewieństwo"
+
+#: greatgramps/templates/person.pt
+msgid "Relationships"
+msgstr "Pokrewieństwa"
+
+#: greatgramps/templates/person_header.pt
+msgid "relative"
+msgstr "krewny"
+
+#: runtime label
+msgid "Residence"
+msgstr "Miejsce zamieszkania"
+
+#: runtime label
+msgid "Retirement"
+msgstr "Emerytura"
+
+#: greatgramps/build.py
+msgid "Return to the family tree"
+msgstr "Powrót do drzewa genealogicznego"
+
+#: greatgramps/templates/search.pt
+msgid "Search by name…"
+msgstr "Szukaj po nazwisku…"
+
+#: greatgramps/templates/cemeteries.pt
+msgid "Search cemeteries…"
+msgstr "Szukaj cmentarzy…"
+
+#: greatgramps/templates/events.pt
+msgid "Search names…"
+msgstr "Szukaj imion…"
+
+#: greatgramps/templates/cemetery_place.pt greatgramps/templates/place.pt
+msgid "Search people…"
+msgstr "Szukaj osób…"
+
+#: greatgramps/templates/places.pt
+msgid "Search places…"
+msgstr "Szukaj miejsc…"
+
+#: greatgramps/templates/surnames.pt
+msgid "Search surnames…"
+msgstr "Szukaj nazwisk…"
+
+#: greatgramps/templates/surname.pt
+msgid "Search…"
+msgstr "Szukaj…"
+
+#: runtime label
+msgid "Sep"
+msgstr "wrz"
+
+#: runtime label
+msgid "September"
+msgstr "wrzesień"
+
+#: page script
+msgid "Show"
+msgstr "Pokaż"
+
+#: page script
+msgid "Show parents"
+msgstr "Pokaż rodziców"
+
+#: greatgramps/templates/person.pt
+msgid "Siblings"
+msgstr "Rodzeństwo"
+
+#: greatgramps/templates/search.pt
+msgid "Spouses"
+msgstr "Małżonkowie"
+
+#: runtime label
+msgid "State"
+msgstr "Stan"
+
+#: runtime label
+msgid "Street"
+msgstr "Ulica"
+
+#: greatgramps/templates/surnames.pt
+msgid "Surname"
+msgstr "Nazwisko"
+
+#: greatgramps/build.py greatgramps/templates/surnames.pt runtime label
+msgid "Surnames"
+msgstr "Nazwiska"
+
+#: greatgramps/templates/layout.pt
+msgid "switch"
+msgstr "zmień"
+
+#: greatgramps/build.py
+msgid "The page you were looking for doesn't exist."
+msgstr "Szukana strona nie istnieje."
+
+#: greatgramps/templates/layout.pt
+msgid "Toggle menu"
+msgstr "Przełącz menu"
+
+#: page script
+msgid "Toggle tabs"
+msgstr "Przełącz karty"
+
+#: greatgramps/templates/index.pt
+msgid "Top female names"
+msgstr "Najpopularniejsze imiona żeńskie"
+
+#: greatgramps/templates/index.pt
+msgid "Top male names"
+msgstr "Najpopularniejsze imiona męskie"
+
+#: greatgramps/templates/index.pt
+msgid "Top surnames"
+msgstr "Najpopularniejsze nazwiska"
+
+#: runtime label
+msgid "Town"
+msgstr "Miasto"
+
+#: greatgramps/templates/places.pt
+msgid "Type"
+msgstr "Typ"
+
+#: runtime label
+msgid "Unknown"
+msgstr "Nieznany"
+
+#: runtime label
+msgid "Unmarried"
+msgstr "Bez małżeństwa"
+
+#: greatgramps/templates/person_header.pt
+msgid "unrelated"
+msgstr "niespokrewniony"
+
+#: greatgramps/templates/global_index.pt
+msgid "View as:"
+msgstr "Przeglądaj jako:"
+
+#: greatgramps/templates/layout.pt
+msgid "Viewing as %(name)s"
+msgstr "Przeglądasz jako %(name)s"
+
+#: runtime label
+msgid "Village"
+msgstr "Wieś"
+
+#: greatgramps/templates/cemetery_place.pt greatgramps/templates/census_index.pt greatgramps/templates/events.pt greatgramps/templates/place.pt
+msgid "Year"
+msgstr "Rok"
+
+#: greatgramps/build.py
+msgid "You"
+msgstr "Ja"
+
+#: greatgramps/templates/person.pt
+msgid "you"
+msgstr "ja"
+
+#: greatgramps/templates/explore.pt
+msgid "▲ ▼ open and close branches · ⌖ centres the tree on a person · click a name for their page"
+msgstr "▲ ▼ otwórz i zamknij gałęzie · ⌖ wyśrodkowuje drzewo na osobie · kliknij nazwisko, aby otworzyć jej stronę"

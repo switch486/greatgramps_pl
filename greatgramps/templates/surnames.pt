@@ -1,13 +1,13 @@
 <div metal:use-macro="layout">
   <div metal:fill-slot="content" tal:omit-tag="1">
-    <h1>Surnames</h1>
-    <input type="search" id="search" placeholder="Search surnames…" autofocus>
+    <h1>${_("Surnames")}</h1>
+    <input type="search" id="search" placeholder="${_('Search surnames…')}" autofocus>
     <p id="count"></p>
     <table id="surnames-table">
       <thead>
         <tr>
-          <th data-col="0" class="sortable">Surname</th>
-          <th data-col="1" class="sortable sort-desc">People</th>
+          <th data-col="0" class="sortable">${_("Surname")}</th>
+          <th data-col="1" class="sortable sort-desc">${_("People")}</th>
         </tr>
       </thead>
       <tbody>

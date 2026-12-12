@@ -3,12 +3,12 @@
     <article class="person-detail">
       <tal:block metal:use-macro="person_header"></tal:block>
       <nav class="person-tabs">
-        <a href="${base}people/${person['gramps_id']}/">Profile</a>
-        <a href="${base}people/${person['gramps_id']}/ancestors/">Ancestors <span class="tab-count">(${format(num_ancestors, ',')})</span></a>
-        <a href="${base}people/${person['gramps_id']}/descendants/">Descendants <span class="tab-count">(${format(num_descendants, ',')})</span></a>
-        <span class="active">Pictures <span class="tab-count">(${format(num_pictures, ',')})</span></span>
-        <a tal:condition="num_more" href="${base}people/${person['gramps_id']}/more/">More</a>
-        <a tal:condition="'explore' not in excluded_pages" href="${base}explore/#focus=${person['gramps_id']}" class="tab-explore">Explore</a>
+        <a href="${base}people/${person['gramps_id']}/">${_("Profile")}</a>
+        <a href="${base}people/${person['gramps_id']}/ancestors/">${_("Ancestors")} <span class="tab-count">(${fmt_num(num_ancestors)})</span></a>
+        <a href="${base}people/${person['gramps_id']}/descendants/">${_("Descendants")} <span class="tab-count">(${fmt_num(num_descendants)})</span></a>
+        <span class="active">${_("Pictures")} <span class="tab-count">(${fmt_num(num_pictures)})</span></span>
+        <a tal:condition="num_more" href="${base}people/${person['gramps_id']}/more/">${_("More")}</a>
+        <a tal:condition="'explore' not in excluded_pages" href="${base}explore/#focus=${person['gramps_id']}" class="tab-explore">${_("Explore")}</a>
       </nav>
       <div class="pictures-grid">
         <a tal:repeat="pic pictures" href="${pic['page_url']}" class="picture-item">

@@ -65,6 +65,9 @@ Relative paths are resolved relative to the config file's directory.
    * - ``site_root``
      - no
      - ``/``
+   * - ``language``
+     - no
+     - ``en``
 
 ``db_path``
 -----------
@@ -175,6 +178,19 @@ Title used in the HTML ``<title>`` and the ``<h1>`` on the top-level index page.
 .. code-block:: yaml
 
     site_title: The Nuttall Family
+
+``language``
+------------
+
+Language of the generated site: ``en`` (English, the default) or ``pl`` (Polish). Only the text
+written by greatgramps is translated: page labels, navigation, months, event type names and
+relationship terms. Names, places, notes and other data are shown exactly as recorded.
+
+.. code-block:: yaml
+
+    language: pl
+
+See :doc:`../translations/index` for the list of languages and how to add one.
 
 ``site_root``
 -------------

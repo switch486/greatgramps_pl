@@ -1,13 +1,13 @@
 <div metal:use-macro="layout">
   <div metal:fill-slot="content" tal:omit-tag="1">
-    <h1>Census Records</h1>
+    <h1>${_("Census Records")}</h1>
     <table class="events-table">
       <thead>
         <tr>
-          <th>Year</th>
-          <th>Date</th>
-          <th>Records</th>
-          <th>People</th>
+          <th>${_("Year")}</th>
+          <th>${_("Date")}</th>
+          <th>${_("Records")}</th>
+          <th>${_("People")}</th>
         </tr>
       </thead>
       <tbody>

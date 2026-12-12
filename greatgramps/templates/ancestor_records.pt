@@ -1,22 +1,22 @@
 <div metal:use-macro="layout">
   <div metal:fill-slot="content" tal:omit-tag="1">
-    <h1>Ancestor Records</h1>
+    <h1>${_("Ancestor Records")}</h1>
 
     <div tal:repeat="gen gen_list">
       <h2>${gen['label']} <span class="tab-count">(${len(gen['people'])})</span></h2>
       <table class="events-table ancestor-records-table">
         <thead>
           <tr>
-            <th>Name</th>
-            <th>Birth</th>
-            <th>Baptism</th>
-            <th>Marriage</th>
-            <th>Death</th>
-            <th>Burial</th>
-            <th>Father</th>
-            <th>Mother</th>
-            <th>Ancestry</th>
-            <th>Find a Grave</th>
+            <th>${_("Name")}</th>
+            <th>${_("Birth")}</th>
+            <th>${_("Baptism")}</th>
+            <th>${_("Marriage")}</th>
+            <th>${_("Death")}</th>
+            <th>${_("Burial")}</th>
+            <th>${_("Father")}</th>
+            <th>${_("Mother")}</th>
+            <th>${_("Ancestry")}</th>
+            <th>${_("Find a Grave")}</th>
           </tr>
         </thead>
         <tbody>
@@ -49,11 +49,11 @@
               ${'✓' if person['has_mother'] else '✗'}
             </td>
             <td class="record-check" tal:attributes="class 'record-check has-record' if person['ancestry_url'] else 'record-check missing-record'">
-              <a tal:condition="person['ancestry_url']" tal:attributes="href person['ancestry_url']" class="ancestor-badge ancestry">A</a>
+              <a tal:condition="person['ancestry_url']" tal:attributes="href person['ancestry_url']" class="ancestor-badge ancestry">${_("A")}</a>
               <span tal:condition="not person['ancestry_url']">✗</span>
             </td>
             <td class="record-check" tal:attributes="class 'record-check has-record' if person['grave_url'] else 'record-check missing-record'">
-              <a tal:condition="person['grave_url']" tal:attributes="href person['grave_url']" class="ancestor-badge grave">G</a>
+              <a tal:condition="person['grave_url']" tal:attributes="href person['grave_url']" class="ancestor-badge grave">${_("G")}</a>
               <span tal:condition="not person['grave_url']">✗</span>
             </td>
           </tr>

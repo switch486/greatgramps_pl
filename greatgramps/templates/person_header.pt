@@ -11,7 +11,7 @@
       <tal:block tal:condition="surname_url and (person['given'] or person['surname'])">
         <span tal:condition="person['given']">${person['given']} </span><a href="${surname_url}">${person['surname']}</a>
       </tal:block>
-      <tal:block tal:condition="surname_url and not person['given'] and not person['surname']">[Unknown]</tal:block>
+      <tal:block tal:condition="surname_url and not person['given'] and not person['surname']">${_("[Unknown]")}</tal:block>
       <small class="years" tal:condition="is_living and birth_year">(${birth_year}–)</small>
       <small class="years" tal:condition="not is_living and (birth_year or death_year)">(${birth_year or '?'}–${death_year or ''})</small>
     </h1>
@@ -22,39 +22,39 @@
           <a tal:condition="url" href="${url}">${n['full_name'] or n['surname']}</a>
           <span tal:condition="not url">${n['full_name'] or n['surname']}</span>
         </tal:block>
-        <span class="years">(${n['type'].lower()})</span>
+        <span class="years">(${_(n['type']).lower()})</span>
       </tal:block>
     </p>
     <table class="person-meta-table" tal:condition="not is_me or (is_living and living_age) or (not is_living and died_age)">
       <tr tal:condition="not is_me">
         <td>
-          <span class="ancestor-badge" tal:condition="is_ancestor">ancestor</span>
-          <span class="ancestor-badge descendant" tal:condition="is_descendant">descendant</span>
-          <span class="ancestor-badge relative" tal:condition="relation and not is_ancestor and not is_descendant">relative</span>
+          <span class="ancestor-badge" tal:condition="is_ancestor">${_("ancestor")}</span>
+          <span class="ancestor-badge descendant" tal:condition="is_descendant">${_("descendant")}</span>
+          <span class="ancestor-badge relative" tal:condition="relation and not is_ancestor and not is_descendant">${_("relative")}</span>
           <span class="ancestor-badge by-marriage" tal:condition="by_marriage">${'related by marriage' if by_marriage == 'marriage' else 'partner of a relative'}</span>
-          <span class="ancestor-badge unrelated" tal:condition="not relation and not by_marriage and not is_descendant">unrelated</span>
+          <span class="ancestor-badge unrelated" tal:condition="not relation and not by_marriage and not is_descendant">${_("unrelated")}</span>
         </td>
-        <td tal:condition="relation">your ${relation}</td>
-        <td tal:condition="by_marriage and marriage_relation">your ${marriage_relation}</td>
+        <td tal:condition="relation">${rel_text(relation)}</td>
+        <td tal:condition="by_marriage and marriage_relation">${rel_text(marriage_relation)}</td>
         <td tal:condition="not relation and not (by_marriage and marriage_relation)"></td>
       </tr>
       <tr tal:condition="common_ancestors">
-        <td><span class="ancestor-badge">common ancestor<tal:block tal:condition="len(common_ancestors) > 1">s</tal:block></span></td>
+        <td><span class="ancestor-badge">${ngettext("common ancestor", "common ancestors", len(common_ancestors))}</span></td>
         <td>
           <tal:block tal:repeat="ca common_ancestors">
-            <tal:block tal:condition="not repeat.ca.start"> and </tal:block>
+            <tal:block tal:condition="not repeat.ca.start"> ${_("and")} </tal:block>
             <a href="${base}people/${ca['gramps_id']}/"
                tal:attributes="class 'male' if ca['gender'] == 1 else ('female' if ca['gender'] == 0 else None)">${ca['full_name']}</a>
           </tal:block>
         </td>
       </tr>
       <tr tal:condition="is_living and living_age">
-        <td><span class="ancestor-badge living">living</span></td>
-        <td>Age ${living_age}</td>
+        <td><span class="ancestor-badge living">${_("living")}</span></td>
+        <td>${_('Age')} ${living_age}</td>
       </tr>
       <tr tal:condition="not is_living and died_age">
-        <td><span class="ancestor-badge deceased">deceased</span></td>
-        <td>died in ${death_year} aged ${died_age}</td>
+        <td><span class="ancestor-badge deceased">${_("deceased")}</span></td>
+        <td>${_('died in %(year)s aged %(age)s') % {'year': death_year, 'age': died_age}}</td>
       </tr>
     </table>
   </div>

@@ -57,6 +57,7 @@ from .gramps_data import (
     build_census_data, census_head_of_household, census_family_tree, CENSUS_DATES, MONTHS, relationship_label, event_url_slug, calculate_age,
 )
 from .settings import get_config
+from .i18n import _, ngettext, set_language, get_language, rel_text, generation_label, js_messages, js_plural_object, family_tree_title, fmt_num
 
 
 def _clean_name_token(s):
@@ -302,7 +303,7 @@ def _make_root_ctx(shared, root_id):
         'me': f'{base}people/{root_id}/',
     }
     nav_items = [
-        {'href': nav_href.get(p, f'{base}{p}/'), 'label': NAV_LABELS[p]}
+        {'href': nav_href.get(p, f'{base}{p}/'), 'label': _(NAV_LABELS[p])}
         for p in config.nav_pages
         if p not in excluded_pages
     ]
@@ -320,7 +321,9 @@ def _make_root_ctx(shared, root_id):
             me_id=root_id, root_first_name=root_first_name, root_full_name=root_full_name,
             person_header=person_header, has_custom_css=has_custom_css, nav_items=nav_items,
             switch_roots=switch_roots, switch_roots_json=switch_roots_json,
-            excluded_pages=excluded_pages, **kwargs
+            excluded_pages=excluded_pages, _=_, ngettext=ngettext, family_tree_title=family_tree_title, fmt_num=fmt_num,
+            rel_text=rel_text, generation_label=generation_label,
+            lang=get_language(), i18n_json=json.dumps(js_messages()), plural_js=js_plural_object(), **kwargs
         )
 
     return {
@@ -489,7 +492,7 @@ def _render_person_pages(ctx, gid, relation, by_marriage, marriage_relation=None
     ancestors_dir.mkdir(exist_ok=True)
     (ancestors_dir / 'index.html').write_text(render(
         'tree',
-        page_title=f"{data['full_name']} — Ancestor Tree",
+        page_title=f"{data['full_name']} — {_('Ancestor Tree')}",
         person=data,
         nodes=tree_nodes,
         tree_grid_style=tree_grid_style,
@@ -520,7 +523,7 @@ def _render_person_pages(ctx, gid, relation, by_marriage, marriage_relation=None
     descendants_dir.mkdir(exist_ok=True)
     (descendants_dir / 'index.html').write_text(render(
         'descendants_tree',
-        page_title=f"{data['full_name']} — Descendant Tree",
+        page_title=f"{data['full_name']} — {_('Descendant Tree')}",
         person=data,
         nodes=desc_nodes,
         tree_grid_style=desc_grid_style,
@@ -545,7 +548,7 @@ def _render_person_pages(ctx, gid, relation, by_marriage, marriage_relation=None
     pictures_dir.mkdir(exist_ok=True)
     (pictures_dir / 'index.html').write_text(render(
         'pictures',
-        page_title=f"{data['full_name']} — Pictures",
+        page_title=f"{data['full_name']} — {_('Pictures')}",
         person=data,
         pictures=all_pictures,
         num_ancestors=num_ancestors,
@@ -568,7 +571,7 @@ def _render_person_pages(ctx, gid, relation, by_marriage, marriage_relation=None
     more_dir.mkdir(exist_ok=True)
     (more_dir / 'index.html').write_text(render(
         'more',
-        page_title=f"{data['full_name']} — More",
+        page_title=f"{data['full_name']} — {_('More')}",
         person=data,
         notes=notes,
         attributes=_group_attributes(attributes),
@@ -676,7 +679,7 @@ def _render_places_index(ctx, places_with_events):
         for p in mappable
     ])
     (places_dir / 'index.html').write_text(
-        render('places', page_title=f'Places — {config.site_title}',
+        render('places', page_title=f'{_("Places")} — {config.site_title}',
                places=places_with_events, mappable_json=mappable_json)
     )
     if not places_with_events:
@@ -722,11 +725,11 @@ def _render_event_page(ctx, slug, event_data, relation_map):
     elif couple:
         names = ' and '.join(p['full_name'] for p in couple if p)
         person_str = f' of {names}' if names else ''
-        page_title = f"{event_data['type']}{person_str} — {config.site_title}"
+        page_title = f"{_(event_data['type'])}{person_str} — {config.site_title}"
     elif len(primaries) == 1:
-        page_title = f"{event_data['type']} of {primaries[0]['full_name']} — {config.site_title}"
+        page_title = _('%(type)s of %(name)s') % {'type': _(event_data['type']), 'name': primaries[0]['full_name']} + f" — {config.site_title}"
     else:
-        page_title = f"{event_data['type']} — {config.site_title}"
+        page_title = f"{_(event_data['type'])} — {config.site_title}"
     if event_data['type'] == 'Census':
         template = 'census'
     elif event_data['type'] == 'Marriage':
@@ -809,7 +812,7 @@ def _render_cemeteries_page(ctx):
     cemeteries_dir = root_dir / 'cemeteries'
     cemeteries_dir.mkdir(exist_ok=True)
     (cemeteries_dir / 'index.html').write_text(
-        render('cemeteries', page_title=f'Cemeteries — {config.site_title}',
+        render('cemeteries', page_title=f'{_("Cemeteries")} — {config.site_title}',
                cemeteries=cemeteries, mappable_json=mappable_json)
     )
     print(f'Built cemeteries/index.html ({len(cemeteries)} cemeteries)')
@@ -869,13 +872,13 @@ def _render_ancestor_records_page(ctx):
     gen_list = []
     for dist in sorted(generations):
         people = sorted(generations[dist], key=lambda r: ahnentafel.get(r['gramps_id'], 9999))
-        label = relationship_label(dist, 0).capitalize() + 's'
+        label = generation_label('ancestor', dist) if dist else _('You')
         gen_list.append({'dist': dist, 'label': label, 'people': people})
 
     records_dir = root_dir / 'ancestor-records'
     records_dir.mkdir(exist_ok=True)
     (records_dir / 'index.html').write_text(
-        render('ancestor_records', page_title=f'Ancestor Records — {config.site_title}',
+        render('ancestor_records', page_title=f'{_("Ancestor Records")} — {config.site_title}',
                gen_list=gen_list)
     )
     total = sum(len(g['people']) for g in gen_list)
@@ -959,13 +962,13 @@ def _render_ancestor_census_page(ctx):
     gen_list = []
     for dist in sorted(generations):
         people = sorted(generations[dist], key=lambda r: ahnentafel.get(r['gramps_id'], 9999))
-        label = relationship_label(dist, 0).capitalize() + 's'
+        label = generation_label('ancestor', dist) if dist else _('You')
         gen_list.append({'dist': dist, 'label': label, 'people': people})
 
     records_dir = root_dir / 'census-records'
     records_dir.mkdir(exist_ok=True)
     (records_dir / 'index.html').write_text(
-        render('census_records', page_title=f'Census Records — {config.site_title}',
+        render('census_records', page_title=f'{_("Census Records")} — {config.site_title}',
                gen_list=gen_list, census_years=census_years)
     )
     total = sum(len(g['people']) for g in gen_list)
@@ -994,7 +997,7 @@ def _render_people_index(ctx, search_rows):
     render = ctx['render']
     search_rows = sorted(search_rows, key=lambda r: (r['surname'], r['given']))
     (ctx['people_dir'] / 'index.html').write_text(
-        render('search', page_title=f'People — {config.site_title}', rows=search_rows)
+        render('search', page_title=f'{_("People")} — {config.site_title}', rows=search_rows)
     )
     if not search_rows:
         _warn_empty('people/index.html', 'people')
@@ -1013,7 +1016,7 @@ def _render_events_index(ctx, relation_map):
         for e in build_event_list(db, set(my_ancestors) - {root_id})
     ]
     (ctx['events_dir'] / 'index.html').write_text(
-        render('events', page_title=f'Events — {config.site_title}',
+        render('events', page_title=f'{_("Events")} — {config.site_title}',
                events=ancestor_events, relation_map=relation_map)
     )
     if not ancestor_events:
@@ -1035,7 +1038,7 @@ def _render_birthdays_page(ctx):
     birthday_months = build_birthday_list(db)
     total_birthdays = sum(len(d['people']) for m in birthday_months for d in m['days'])
     (birthdays_dir / 'index.html').write_text(
-        render('birthdays', page_title=f'Birthdays — {config.site_title}',
+        render('birthdays', page_title=f'{_("Birthdays")} — {config.site_title}',
                birthday_months=birthday_months, total_birthdays=total_birthdays,
                ancestor_ids=set(my_ancestors) - {root_id},
                descendant_ids=my_descendants)
@@ -1076,22 +1079,22 @@ def _render_census_pages(ctx, relation_map):
     census_years_list = []
     for year in sorted(census_data):
         events = census_data[year]
-        day, month, _ = CENSUS_DATES.get(year, (None, None, None))
-        date_str = f'{day} {MONTHS[month]} {year}' if day and month else str(year)
+        day, month, _unused = CENSUS_DATES.get(year, (None, None, None))
+        date_str = f'{day} {_(MONTHS[month])} {year}' if day and month else str(year)
         people_count = len({p['gramps_id'] for e in events for p in e['people']})
         census_years_list.append({'year': year, 'date': date_str, 'count': len(events), 'people_count': people_count})
         year_dir = census_dir / str(year)
         year_dir.mkdir(exist_ok=True)
         try:
             (year_dir / 'index.html').write_text(render(
-                'census_year', page_title=f'{year} Census — {config.site_title}',
+                'census_year', page_title=f'{year} {_("Census")} — {config.site_title}',
                 year=year, date=date_str, events=events,
                 ancestor_ids=ancestor_ids, descendant_ids=my_descendants, relation_map=relation_map,
             ))
         except Exception as e:
             census_errors.append(f'{year}: {type(e).__name__}: {e}')
     (census_dir / 'index.html').write_text(render(
-        'census_index', page_title=f'Census Records — {config.site_title}',
+        'census_index', page_title=f'{_("Census Records")} — {config.site_title}',
         census_years=census_years_list,
     ))
     _report('census pages', len(census_data), census_errors, time.time() - t)
@@ -1137,7 +1140,8 @@ def _render_explore_page(ctx, relation_map):
     explore_dir = root_dir / 'explore'
     explore_dir.mkdir(exist_ok=True)
     (explore_dir / 'index.html').write_text(
-        render('explore', page_title=f'Explore — {config.site_title}', tree_json=tree_json)
+        render('explore', page_title=f'{_("Explore")} — {config.site_title}', tree_json=tree_json,
+               rel_json=json.dumps({lab: rel_text(lab) for lab in _all_relation_labels()}))
     )
     print(f'Built explore/index.html ({len(people)} people)')
 
@@ -1170,7 +1174,7 @@ def _render_surname_pages(ctx):
         key=lambda x: (-x['count'], x['surname']),
     )
     (surnames_dir / 'index.html').write_text(
-        render('surnames', page_title=f'Surnames — {config.site_title}', surnames=surnames_list)
+        render('surnames', page_title=f'{_("Surnames")} — {config.site_title}', surnames=surnames_list)
     )
     if not surnames_list:
         _warn_empty('surnames/index.html', 'surnames')
@@ -1354,7 +1358,7 @@ def _build_root(ctx):
 
     _root_full_name = ctx['root_full_name']
     apostrophe = "'" if _root_full_name[-1].lower() == 's' else "'s"
-    index_title = f"{_root_full_name}{apostrophe} family tree"
+    index_title = family_tree_title(_root_full_name)
     (root_dir / 'index.html').write_text(
         render('index', page_title=index_title, summary=summary, pdf_links=pdf_links,
                index_map_json=index_map_json)
@@ -1474,6 +1478,9 @@ def _render_global_index(config, shared):
         layout=shared['layout'], page_title=config.site_title, roots=roots,
         has_custom_css=shared['has_custom_css'], site_root=config.site_root,
         me_id=None, root_first_name='', nav_items=[], switch_roots=[],
+        _=_, ngettext=ngettext, lang=get_language(), i18n_json=json.dumps(js_messages()),
+        plural_js=js_plural_object(), rel_text=rel_text, generation_label=generation_label,
+        family_tree_title=family_tree_title, excluded_pages=[], fmt_num=fmt_num,
     )
     (config.output_dir / 'index.html').write_text(html)
     print('Built index.html')
@@ -1481,12 +1488,52 @@ def _render_global_index(config, shared):
         _warn_empty('index.html', 'root people')
 
 
+def _not_found_page(config):
+    """The 404 page, with its text in the selected language."""
+    return f'''<!DOCTYPE html>
+<html lang="{get_language()}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{_("Page not found")} — {_("Family Tree")}</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <h1>{_("Page not found")}</h1>
+    <p>{_("The page you were looking for doesn't exist.")}</p>
+    <p><a href="/">{_("Return to the family tree")}</a></p>
+  </main>
+</body>
+</html>
+'''
+
+
 def _copy_static(config):
     for f in (_PACKAGE_DIR / 'static').iterdir():
+        if f.name == '404.html' and get_language() != 'en':
+            continue  # replaced below with the translated page
         shutil.copy2(f, config.output_dir / f.name)
     if config.static_dir:
         for f in config.static_dir.iterdir():
             shutil.copy2(f, config.output_dir / f.name)
+    if get_language() != 'en' and not (config.static_dir and (config.static_dir / '404.html').exists()):
+        (config.output_dir / '404.html').write_text(_not_found_page(config))
+
+
+def _all_relation_labels(max_steps=8):
+    """Every relationship label relationship_label() can return, for client-side display."""
+    labels = set()
+    for u in range(max_steps + 1):
+        for d in range(max_steps + 1):
+            for gender in (0, 1, 2):
+                lab = relationship_label(u, d, gender)
+                labels.add(lab)
+                if u >= 1 and d >= 1 and u != d:
+                    labels.add('half-' + lab)
+                elif u == 1 and d == 1:
+                    labels.add('half-' + lab)
+    return sorted(labels)
 
 
 def build(config=None, db=None):
@@ -1499,6 +1546,7 @@ def build(config=None, db=None):
     owns_db = db is None
     if config is None:
         config = get_config()
+    set_language(config.language)
     if db is None:
         db = open_db(config.validated_db_path)
 
@@ -1663,7 +1711,7 @@ def _rebuild_root_pages(ctx, ids):
         }
         pdf_links = []
         if _PDF_AVAILABLE:
-            ancestor_gens, descendant_gens, _, _ = _pdf_gen_counts(ctx)
+            ancestor_gens, descendant_gens, _unused_a, _unused_b = _pdf_gen_counts(ctx)
             if ancestor_gens:
                 pdf_links.append({'label': 'Ancestor tree', 'filename': 'ancestors.pdf'})
             if descendant_gens:
@@ -1672,7 +1720,7 @@ def _rebuild_root_pages(ctx, ids):
                 pdf_links.append({'label': 'Hourglass tree', 'filename': 'hourglass.pdf'})
         _root_full_name = ctx['root_full_name']
         apostrophe = "'" if _root_full_name[-1].lower() == 's' else "'s"
-        index_title = f"{_root_full_name}{apostrophe} family tree"
+        index_title = family_tree_title(_root_full_name)
         (root_dir / 'index.html').write_text(
             render('index', page_title=index_title, summary=summary, pdf_links=pdf_links,
                    index_map_json=_make_index_map_json(ctx))
@@ -1717,6 +1765,7 @@ def rebuild_pages(ids, config=None, db=None):
     owns_db = db is None
     if config is None:
         config = get_config()
+    set_language(config.language)
     if db is None:
         db = open_db(config.validated_db_path)
 

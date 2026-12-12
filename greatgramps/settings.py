@@ -38,6 +38,7 @@ class Config(BaseModel):
     exclude_pages: list[ExcludablePage] = []
     site_title: str = 'Family tree'
     site_root: str = '/'
+    language: str = 'en'
 
     @field_validator('site_root')
     @classmethod

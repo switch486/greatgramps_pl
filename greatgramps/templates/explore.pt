@@ -11,16 +11,17 @@
   </tal:block>
   <div metal:fill-slot="content" tal:omit-tag="1">
     <div class="explore-toolbar">
-      <h1>Explore</h1>
-      <input type="search" id="explore-search" list="explore-names" placeholder="Jump to a person…">
+      <h1>${_("Explore")}</h1>
+      <input type="search" id="explore-search" list="explore-names" placeholder="${_('Jump to a person…')}">
       <datalist id="explore-names"></datalist>
-      <button type="button" id="explore-reset">Back to ${root_first_name}</button>
-      <span class="explore-help">▲ ▼ open and close branches · ⌖ centres the tree on a person · click a name for their page</span>
+      <button type="button" id="explore-reset">${_('Back to %(name)s') % {'name': root_first_name}}</button>
+      <span class="explore-help">${_("▲ ▼ open and close branches · ⌖ centres the tree on a person · click a name for their page")}</span>
     </div>
     <div class="explore-wrap"><div id="explore" class="ex-tree"></div></div>
   </div>
   <tal:block metal:fill-slot="scripts">
     <script>
+    var REL = ${structure: rel_json};
     var DATA = ${structure: tree_json};
     var BASE = '${base}';
     var P = DATA.people;
@@ -85,7 +86,7 @@
         var upBtn = el('ex-btn ex-up' + (up.has(id) ? ' open' : ''), 'button');
         upBtn.type = 'button';
         upBtn.textContent = up.has(id) ? '▼' : '▲';
-        upBtn.title = up.has(id) ? 'Hide parents' : 'Show parents';
+        upBtn.title = up.has(id) ? tt('Hide parents') : tt('Show parents');
         upBtn.addEventListener('click', function() { toggle(up, id); });
         b.appendChild(upBtn);
       }
@@ -96,13 +97,13 @@
       b.appendChild(name);
       var y = years(p);
       if (y) { var ys = el('ex-years', 'span'); ys.textContent = y; b.appendChild(ys); }
-      if (p.r && !small) { var r = el('ex-rel', 'span'); r.textContent = 'your ' + p.r; b.appendChild(r); }
+      if (p.r && !small) { var r = el('ex-rel', 'span'); r.textContent = REL[p.r] || p.r; b.appendChild(r); }
 
       if (id !== focus) {
         var c = el('ex-btn ex-centre', 'button');
         c.type = 'button';
         c.textContent = '⌖';
-        c.title = 'Centre the tree on ' + p.n;
+        c.title = tt('Centre the tree on') + ' ' + p.n;
         c.addEventListener('click', function() { defaultState(id); render(); });
         b.appendChild(c);
       }
@@ -112,7 +113,7 @@
         var downBtn = el('ex-btn ex-down' + (down.has(id) ? ' open' : ''), 'button');
         downBtn.type = 'button';
         downBtn.textContent = (down.has(id) ? '▲' : '▼') + ' ' + n;
-        downBtn.title = down.has(id) ? 'Hide children' : 'Show ' + n + ' child' + (n === 1 ? '' : 'ren');
+        downBtn.title = down.has(id) ? tt('Hide children') : tt('Show') + ' ' + n + ' ' + (n === 1 ? tt('child') : tt('children'));
         downBtn.addEventListener('click', function() { toggle(down, id); });
         b.appendChild(downBtn);
       }
@@ -143,7 +144,7 @@
             var a = el('', 'a');
             a.href = '#';
             a.textContent = P[sid].n;
-            a.title = 'Centre the tree on ' + P[sid].n;
+            a.title = tt('Centre the tree on') + ' ' + P[sid].n;
             a.addEventListener('click', function(ev) { ev.preventDefault(); defaultState(sid); render(); });
             s.appendChild(a);
           });
@@ -160,7 +161,7 @@
             partner.appendChild(document.createTextNode(f.m ? 'with ' : 'partner '));
             partner.appendChild(box(f.p, true));
           } else {
-            partner.textContent = 'children';
+            partner.textContent = tt('children');
           }
           fam.appendChild(partner);
           var kids = el('ex-kids');

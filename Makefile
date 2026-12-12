@@ -4,7 +4,7 @@ GREATGRAMPS_CONFIG=config.yml
 HTML_DOCS=docs/_build/html
 VERSION=$(shell $(PYTHON) -c 'import tomllib; print(tomllib.load(open("pyproject.toml", "rb"))["project"]["version"])')
 
-.PHONY: develop config html serve clean build release doc doc-serve freeze-rtd-requirements
+.PHONY: develop config html serve clean build release doc doc-serve freeze-rtd-requirements messages translations
 
 develop:
 	$(PIP) install -U pip
@@ -32,6 +32,15 @@ release:
 	@test -z "$$(git status --porcelain)" || (echo "Working tree is not clean" && exit 1)
 	git tag -a "v$(VERSION)" -m "Release $(VERSION)"
 	git push origin main "v$(VERSION)"
+
+# Regenerate the translation template from the templates and code, then merge it into each language.
+messages:
+	$(PYTHON) scripts/extract_messages.py
+	for po in po/*.po; do msgmerge --update --quiet "$$po" po/greatgramps.pot; done
+
+# Compile each po/<lang>.po into the .mo file that greatgramps loads at build time.
+translations:
+	for po in $$(ls po/*.po | grep -v greatgramps.pot); do lang=$$(basename $$po .po); mkdir -p greatgramps/locale/$$lang/LC_MESSAGES; msgfmt --check -o greatgramps/locale/$$lang/LC_MESSAGES/greatgramps.mo $$po; done
 
 doc:
 	sphinx-build -b html docs $(HTML_DOCS)

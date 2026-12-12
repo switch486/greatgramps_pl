@@ -3,83 +3,79 @@
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   </tal:block>
   <div metal:fill-slot="content" tal:omit-tag="1">
-    <h1>${root_full_name}${"'" if root_full_name[-1].lower() == 's' else "'s"} family tree</h1>
+    <h1>${family_tree_title(root_full_name)}</h1>
 
     <div class="summary-stats">
       <div class="stat">
-        <span class="stat-value">${format(summary['total_people'], ',')}</span>
-        <span class="stat-label">people</span>
+        <span class="stat-value">${fmt_num(summary['total_people'])}</span>
+        <span class="stat-label">${_("people")}</span>
       </div>
       <div class="stat">
-        <span class="stat-value">${format(summary['total_ancestors'], ',')}</span>
-        <span class="stat-label">ancestors</span>
+        <span class="stat-value">${fmt_num(summary['total_ancestors'])}</span>
+        <span class="stat-label">${_("ancestors")}</span>
       </div>
       <div class="stat" tal:condition="summary['total_descendants']">
-        <span class="stat-value">${format(summary['total_descendants'], ',')}</span>
-        <span class="stat-label">descendants</span>
+        <span class="stat-value">${fmt_num(summary['total_descendants'])}</span>
+        <span class="stat-label">${_("descendants")}</span>
       </div>
       <div class="stat">
-        <span class="stat-value">${format(summary['total_events'], ',')}</span>
-        <span class="stat-label">events</span>
+        <span class="stat-value">${fmt_num(summary['total_events'])}</span>
+        <span class="stat-label">${_("events")}</span>
       </div>
       <div class="stat">
-        <span class="stat-value">${format(summary['total_places'], ',')}</span>
-        <span class="stat-label">places</span>
+        <span class="stat-value">${fmt_num(summary['total_places'])}</span>
+        <span class="stat-label">${_("places")}</span>
       </div>
       <div class="stat" tal:condition="summary['year_from']">
         <span class="stat-value">${summary['year_from']}–${summary['year_to']}</span>
-        <span class="stat-label">records</span>
+        <span class="stat-label">${_("records")}</span>
       </div>
     </div>
 
     <div class="summary-grid">
       <section>
-        <h2>Top surnames</h2>
+        <h2>${_("Top surnames")}</h2>
         <table class="summary-table">
           <tr tal:repeat="item summary['top_surnames']">
             <td>
               <a tal:condition="'surnames' not in excluded_pages" href="surnames/${item[2]}/">${item[0]}</a>
               <tal:block tal:condition="'surnames' in excluded_pages">${item[0]}</tal:block>
             </td>
-            <td class="year">${format(item[1], ',')}</td>
+            <td class="year">${fmt_num(item[1])}</td>
           </tr>
         </table>
       </section>
 
       <section>
-        <h2>Top male names</h2>
+        <h2>${_("Top male names")}</h2>
         <table class="summary-table">
           <tr tal:repeat="item summary['top_male_given']">
             <td class="male">${item[0]}</td>
-            <td class="year">${format(item[1], ',')}</td>
+            <td class="year">${fmt_num(item[1])}</td>
           </tr>
         </table>
       </section>
 
       <section>
-        <h2>Top female names</h2>
+        <h2>${_("Top female names")}</h2>
         <table class="summary-table">
           <tr tal:repeat="item summary['top_female_given']">
             <td class="female">${item[0]}</td>
-            <td class="year">${format(item[1], ',')}</td>
+            <td class="year">${fmt_num(item[1])}</td>
           </tr>
         </table>
       </section>
 
       <section class="full-width">
-        <h2>Ancestors</h2>
+        <h2>${_("Ancestors")}</h2>
         <table class="summary-table">
           <tal:block tal:repeat="gen_group summary['generations']">
           <tr tal:condition="gen_group['gen'] != 0">
             <td>
-              <span tal:condition="gen_group['gen'] == 1">Parents</span>
-              <span tal:condition="gen_group['gen'] == 2">Grandparents</span>
-              <span tal:condition="gen_group['gen'] == 3">Great-grandparents</span>
-              <span tal:condition="gen_group['gen'] == 4">2nd great-grandparents</span>
-              <span tal:condition="gen_group['gen'] &gt; 4">${gen_group['gen'] - 2}th great-grandparents</span>
+              <span>${generation_label('ancestor', gen_group['gen'])}</span>
             </td>
             <td class="year">
-              ${format(len(gen_group['people']), ',')} / ${format(2 ** gen_group['gen'], ',')}
+              ${fmt_num(len(gen_group['people']))} / ${fmt_num(2 ** gen_group['gen'])}
             </td>
             <td class="pct-col"
                 tal:define="pct len(gen_group['people']) * 100 // (2 ** gen_group['gen']);
@@ -96,36 +92,32 @@
       </section>
 
       <section class="full-width" tal:condition="summary['descendant_generations']">
-        <h2>Descendants</h2>
+        <h2>${_("Descendants")}</h2>
         <table class="summary-table">
           <tr tal:repeat="gen_group summary['descendant_generations']">
             <td>
-              <span tal:condition="gen_group['gen'] == 1">Children</span>
-              <span tal:condition="gen_group['gen'] == 2">Grandchildren</span>
-              <span tal:condition="gen_group['gen'] == 3">Great-grandchildren</span>
-              <span tal:condition="gen_group['gen'] == 4">2nd great-grandchildren</span>
-              <span tal:condition="gen_group['gen'] &gt; 4">${gen_group['gen'] - 2}th great-grandchildren</span>
+              <span>${generation_label('descendant', gen_group['gen'])}</span>
             </td>
-            <td class="year">${format(len(gen_group['people']), ',')}</td>
+            <td class="year">${fmt_num(len(gen_group['people']))}</td>
           </tr>
         </table>
       </section>
 
       <section class="full-width" tal:condition="pdf_links">
-        <h2>PDF charts</h2>
+        <h2>${_("PDF charts")}</h2>
         <ul class="pdf-links">
           <li tal:repeat="pdf pdf_links">
-            <a href="${pdf['filename']}">${pdf['label']}</a>
+            <a href="${pdf['filename']}">${_(pdf['label'])}</a>
           </li>
         </ul>
       </section>
 
       <section class="full-width" tal:condition="index_map_json != '[]'">
-        <h2>Map</h2>
+        <h2>${_("Map")}</h2>
         <div class="event-filters">
-          <button class="filter-btn active" id="map-ancestors">Ancestors</button>
-          <button class="filter-btn active" id="map-descendants" tal:condition="summary['total_descendants']">Descendants</button>
-          <button class="filter-btn" id="map-births">Births</button>
+          <button class="filter-btn active" id="map-ancestors">${_("Ancestors")}</button>
+          <button class="filter-btn active" id="map-descendants" tal:condition="summary['total_descendants']">${_("Descendants")}</button>
+          <button class="filter-btn" id="map-births">${_("Births")}</button>
         </div>
         <div id="index-map"></div>
       </section>
@@ -160,7 +152,7 @@
         });
         var peopleHtml = people.map(function(person) {
           var types = birthsOnly ? ['Birth'] : person.types;
-          return '<a href="' + person.url + '">' + person.name + '</a>: ' + types.join(', ');
+          return '<a href="' + person.url + '">' + person.name + '</a>: ' + types.map(tt).join(', ');
         }).join('<br>');
         return '<strong><a href="' + p.url + '">' + p.name + '</a></strong><br>' + peopleHtml;
       });

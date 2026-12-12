@@ -11,13 +11,13 @@
         <a href="${base}people/${couple[0]['gramps_id']}/"
            tal:attributes="class 'male' if couple[0]['gender'] == 1 else ('female' if couple[0]['gender'] == 0 else None)">${couple[0]['full_name']}</a>
       </tal:block>
-      <tal:block tal:condition="couple[0] and couple[1]"> and </tal:block>
+      <tal:block tal:condition="couple[0] and couple[1]"> ${_("and")} </tal:block>
       <tal:block tal:condition="couple[1]">
         <a href="${base}people/${couple[1]['gramps_id']}/"
            tal:attributes="class 'male' if couple[1]['gender'] == 1 else ('female' if couple[1]['gender'] == 0 else None)">${couple[1]['full_name']}</a>
       </tal:block>
-      <span class="ancestor-badge" tal:condition="is_ancestor_event">ancestor</span>
-      <span class="ancestor-badge descendant" tal:condition="is_descendant_event">descendant</span>
+      <span class="ancestor-badge" tal:condition="is_ancestor_event">${_("ancestor")}</span>
+      <span class="ancestor-badge descendant" tal:condition="is_descendant_event">${_("descendant")}</span>
     </h1>
 
     <div class="photos" tal:condition="photos">
@@ -30,18 +30,18 @@
 
     <table class="events">
       <tr tal:condition="event['date']">
-        <th>Date</th>
+        <th>${_("Date")}</th>
         <td>${event['date']}</td>
       </tr>
       <tr tal:condition="event['place']">
-        <th>Place</th>
+        <th>${_("Place")}</th>
         <td>
           <a tal:condition="event['place_id']" href="${base}places/${event['place_id']}/">${event['place']}</a>
           <span tal:condition="not event['place_id']">${event['place']}</span>
         </td>
       </tr>
       <tr tal:condition="event['description']">
-        <th>Description</th>
+        <th>${_("Description")}</th>
         <td>${event['description']}</td>
       </tr>
     </table>
@@ -61,29 +61,29 @@
         </div>
         <table class="events">
           <tr tal:define="rel relation_map.get(spouse['gramps_id'])" tal:condition="rel">
-            <th>Relation</th>
-            <td>your ${rel}</td>
+            <th>${_("Relation")}</th>
+            <td>${rel_text(rel)}</td>
           </tr>
           <tr tal:condition="event['year'] and spouse['birth_year']">
-            <th>Age at marriage</th>
+            <th>${_("Age at marriage")}</th>
             <td>${event['year'] - spouse['birth_year']}</td>
           </tr>
           <tr tal:condition="spouse['birth_year']">
-            <th>Born</th>
+            <th>${_("Born")}</th>
             <td>
               ${spouse['birth_year']}
               <tal:block tal:condition="spouse['birth_place']"> in ${spouse['birth_place']}</tal:block>
             </td>
           </tr>
           <tr tal:condition="spouse['father']">
-            <th>Father</th>
+            <th>${_("Father")}</th>
             <td>
               <a href="${base}people/${spouse['father']['gramps_id']}/"
                  tal:attributes="class 'male' if spouse['father']['gender'] == 1 else ('female' if spouse['father']['gender'] == 0 else None)">${spouse['father']['full_name']}</a>
             </td>
           </tr>
           <tr tal:condition="spouse['mother']">
-            <th>Mother</th>
+            <th>${_("Mother")}</th>
             <td>
               <a href="${base}people/${spouse['mother']['gramps_id']}/"
                  tal:attributes="class 'male' if spouse['mother']['gender'] == 1 else ('female' if spouse['mother']['gender'] == 0 else None)">${spouse['mother']['full_name']}</a>
@@ -96,19 +96,19 @@
     <div id="map" tal:condition="event_map_json != '[]'"></div>
 
     <tal:block tal:condition="event['notes']">
-      <h2>Notes</h2>
+      <h2>${_("Notes")}</h2>
       <pre class="event-note" tal:repeat="note event['notes']">${note}</pre>
     </tal:block>
 
     <tal:block tal:condition="children">
-      <h2>Children</h2>
+      <h2>${_("Children")}</h2>
       <table class="events-table">
         <thead>
           <tr>
-            <th>Name</th>
-            <th>Born</th>
-            <th>Died</th>
-            <th>Relation</th>
+            <th>${_("Name")}</th>
+            <th>${_("Born")}</th>
+            <th>${_("Died")}</th>
+            <th>${_("Relation")}</th>
           </tr>
         </thead>
         <tbody>
@@ -119,7 +119,7 @@
             </td>
             <td class="year">${child['birth_year'] or ''}</td>
             <td class="year">${child['death_year'] or ''}</td>
-            <td class="year" tal:define="rel relation_map.get(child['gramps_id'])">${('your ' + rel) if rel else ''}</td>
+            <td class="year" tal:define="rel relation_map.get(child['gramps_id'])">${rel_text(rel) if rel else ''}</td>
           </tr>
         </tbody>
       </table>

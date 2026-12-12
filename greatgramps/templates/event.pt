@@ -15,7 +15,7 @@
           <a href="${base}people/${couple[0]['gramps_id']}/"
              tal:attributes="class 'male' if couple[0]['gender'] == 1 else ('female' if couple[0]['gender'] == 0 else None)">${couple[0]['full_name']}</a>
         </tal:block>
-        <tal:block tal:condition="couple[0] and couple[1]"> and </tal:block>
+        <tal:block tal:condition="couple[0] and couple[1]"> ${_("and")} </tal:block>
         <tal:block tal:condition="couple[1]">
           <a href="${base}people/${couple[1]['gramps_id']}/"
              tal:attributes="class 'male' if couple[1]['gender'] == 1 else ('female' if couple[1]['gender'] == 0 else None)">${couple[1]['full_name']}</a>
@@ -25,14 +25,14 @@
         <a href="${base}people/${single_person['gramps_id']}/"
            tal:attributes="class 'male' if single_person['gender'] == 1 else ('female' if single_person['gender'] == 0 else None)">${single_person['full_name']}</a>
       </tal:block>
-      <span class="ancestor-badge" tal:condition="is_ancestor_event and not couple">ancestor</span>
-      <span class="ancestor-badge descendant" tal:condition="is_descendant_event and not couple">descendant</span>
-      <span tal:condition="event['is_interesting']" class="tag-icon interesting" title="Interesting">
+      <span class="ancestor-badge" tal:condition="is_ancestor_event and not couple">${_("ancestor")}</span>
+      <span class="ancestor-badge descendant" tal:condition="is_descendant_event and not couple">${_("descendant")}</span>
+      <span tal:condition="event['is_interesting']" class="tag-icon interesting" title="${_('Interesting')}">
         <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
           <path fill-rule="evenodd" d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.006 5.404.434c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.434 2.082-5.005Z" clip-rule="evenodd"/>
         </svg>
       </span>
-      <span tal:condition="event['is_conflict']" class="tag-icon conflict" title="Conflict">
+      <span tal:condition="event['is_conflict']" class="tag-icon conflict" title="${_('Conflict')}">
         <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
           <path fill-rule="evenodd" d="M9.401 3.003c1.155-2 4.043-2 5.197 0l7.355 12.748c1.154 1.998-.29 4.5-2.599 4.5H4.645c-2.309 0-3.752-2.502-2.598-4.5L9.4 3.003ZM12 8.25a.75.75 0 0 1 .75.75v3.75a.75.75 0 0 1-1.5 0V9a.75.75 0 0 1 .75-.75Zm0 8.25a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z" clip-rule="evenodd"/>
         </svg>
@@ -57,39 +57,39 @@
 
     <table class="events">
       <tr tal:condition="event['date']">
-        <th>Date</th>
+        <th>${_("Date")}</th>
         <td>${event['date']}</td>
       </tr>
       <tr tal:condition="event['place']">
-        <th>Place</th>
+        <th>${_("Place")}</th>
         <td>
           <a tal:condition="event['place_id']" href="${base}places/${event['place_id']}/">${event['place']}</a>
           <span tal:condition="not event['place_id']">${event['place']}</span>
         </td>
       </tr>
       <tr tal:condition="event['description']">
-        <th>Description</th>
+        <th>${_("Description")}</th>
         <td>${event['description']}</td>
       </tr>
       <tr tal:condition="single and relation_map.get(single_person['gramps_id'])">
-        <th>Relation</th>
-        <td>your ${relation_map.get(single_person['gramps_id'])}</td>
+        <th>${_("Relation")}</th>
+        <td>${rel_text(relation_map.get(single_person['gramps_id']))}</td>
       </tr>
       <tr tal:condition="single and event['type'] in ('Burial', 'Death') and single_person['grave_url']">
-        <th>Find a Grave</th>
-        <td><a href="${single_person['grave_url']}">${single_person['full_name']} on findagrave.com</a></td>
+        <th>${_("Find a Grave")}</th>
+        <td><a href="${single_person['grave_url']}">${_('%(name)s on findagrave.com') % {'name': single_person['full_name']}}</a></td>
       </tr>
     </table>
 
     <div id="map" tal:condition="event_map_json != '[]'"></div>
 
     <tal:block tal:condition="event['notes']">
-      <h2>Notes</h2>
+      <h2>${_("Notes")}</h2>
       <pre class="event-note" tal:repeat="note event['notes']">${note}</pre>
     </tal:block>
 
     <tal:block tal:condition="not single and event['people']">
-      <h2>People</h2>
+      <h2>${_("People")}</h2>
       <ul>
         <li tal:repeat="person event['people']">
           <a href="${base}people/${person['gramps_id']}/"
@@ -99,17 +99,17 @@
             (${person['birth_year'] or '?'}–${person['death_year'] or ''})
           </span>
           <tal:block tal:define="age ages.get(person['gramps_id'])" tal:condition="age is not None">
-            <span class="years">aged ${age}</span>
+            <span class="years">${_('aged %(age)s') % {'age': age}}</span>
           </tal:block>
-          <span class="ancestor-badge" tal:condition="person['gramps_id'] in ancestor_ids">ancestor</span>
-          <span class="ancestor-badge descendant" tal:condition="person['gramps_id'] in descendant_ids">descendant</span>
-          <span tal:define="rel relation_map.get(person['gramps_id'])" tal:condition="rel" class="years">your ${rel}</span>
+          <span class="ancestor-badge" tal:condition="person['gramps_id'] in ancestor_ids">${_("ancestor")}</span>
+          <span class="ancestor-badge descendant" tal:condition="person['gramps_id'] in descendant_ids">${_("descendant")}</span>
+          <span tal:define="rel relation_map.get(person['gramps_id'])" tal:condition="rel" class="years">${rel_text(rel)}</span>
         </li>
       </ul>
     </tal:block>
 
     <tal:block tal:condition="children">
-      <h2>Children</h2>
+      <h2>${_("Children")}</h2>
       <ul>
         <li tal:repeat="child children">
           <a href="${base}people/${child['gramps_id']}/"

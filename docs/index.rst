@@ -96,6 +96,7 @@ Table of Contents
 
     overview/index
     config/index
+    translations/index
     features/index
     templates/index
     cli/index

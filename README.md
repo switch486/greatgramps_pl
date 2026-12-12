@@ -59,6 +59,13 @@ pip install greatgramps[cli,html,pdf]
 If you only have the `html` extra installed (no `cli`), build the site with
 `python -m greatgramps.build` instead of `grgr build` — it has no dependency on `typer` or `rich`.
 
+## Languages
+
+The site is in English by default. Set `language: pl` in your config file for Polish. Only the text
+greatgramps writes is translated; names, places and notes are shown as recorded. See
+[Translations](https://greatgramps.readthedocs.io/en/latest/translations/) for details and for
+how to add another language.
+
 ## Links
 
 - [PyPI](https://pypi.org/project/greatgramps/)

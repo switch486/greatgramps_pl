@@ -1,19 +1,19 @@
 <div metal:use-macro="layout">
   <div metal:fill-slot="content" tal:omit-tag="1">
-    <h1>People</h1>
-    <input type="search" id="search" placeholder="Search by name…" autofocus>
+    <h1>${_("People")}</h1>
+    <input type="search" id="search" placeholder="${_('Search by name…')}" autofocus>
     <div id="filters" class="event-filters"></div>
     <p id="count"></p>
     <table id="people-table">
       <thead>
         <tr>
-          <th data-col="0" class="sortable sort-asc">Name</th>
-          <th data-col="1" class="sortable">Gender</th>
-          <th data-col="2" class="sortable">Born</th>
-          <th data-col="3" class="sortable">Died</th>
-          <th data-col="4" class="sortable">Children</th>
-          <th data-col="5" class="sortable">Spouses</th>
-          <th data-col="6" class="sortable">Events</th>
+          <th data-col="0" class="sortable sort-asc">${_("Name")}</th>
+          <th data-col="1" class="sortable">${_("Gender")}</th>
+          <th data-col="2" class="sortable">${_("Born")}</th>
+          <th data-col="3" class="sortable">${_("Died")}</th>
+          <th data-col="4" class="sortable">${_("Children")}</th>
+          <th data-col="5" class="sortable">${_("Spouses")}</th>
+          <th data-col="6" class="sortable">${_("Events")}</th>
         </tr>
       </thead>
       <tbody>
@@ -27,14 +27,14 @@
           <td tal:attributes="data-name row['full_name'] + (' ' + ' '.join(row['alt_surnames']) if row['alt_surnames'] else '')">
             <a href="${row['gramps_id']}/"
                tal:attributes="class 'male' if row['gender'] == 1 else ('female' if row['gender'] == 0 else None)">${row['full_name']}</a>
-            <span class="ancestor-badge" tal:condition="row['is_ancestor']">ancestor</span>
-            <span class="ancestor-badge descendant" tal:condition="row['is_descendant']">descendant</span>
-            <span tal:condition="row.get('tags') and 'Interesting' in row['tags']" class="tag-icon interesting" title="Interesting">
+            <span class="ancestor-badge" tal:condition="row['is_ancestor']">${_("ancestor")}</span>
+            <span class="ancestor-badge descendant" tal:condition="row['is_descendant']">${_("descendant")}</span>
+            <span tal:condition="row.get('tags') and 'Interesting' in row['tags']" class="tag-icon interesting" title="${_('Interesting')}">
               <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
                 <path fill-rule="evenodd" d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.006 5.404.434c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.434 2.082-5.005Z" clip-rule="evenodd"/>
               </svg>
             </span>
-            <span tal:condition="row.get('tags') and 'Conflict' in row['tags']" class="tag-icon conflict" title="Conflict">
+            <span tal:condition="row.get('tags') and 'Conflict' in row['tags']" class="tag-icon conflict" title="${_('Conflict')}">
               <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
                 <path fill-rule="evenodd" d="M9.401 3.003c1.155-2 4.043-2 5.197 0l7.355 12.748c1.154 1.998-.29 4.5-2.599 4.5H4.645c-2.309 0-3.752-2.502-2.598-4.5L9.4 3.003ZM12 8.25a.75.75 0 0 1 .75.75v3.75a.75.75 0 0 1-1.5 0V9a.75.75 0 0 1 .75-.75Zm0 8.25a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z" clip-rule="evenodd"/>
               </svg>
@@ -48,9 +48,9 @@
               tal:content="label"></td>
           <td data-val="${row['birth_year'] or ''}">${row['birth_year'] or ''}</td>
           <td data-val="${row['death_year'] or ''}">${row['death_year'] or ''}</td>
-          <td data-val="${row['num_children']}">${format(row['num_children'], ',')}</td>
-          <td data-val="${row['num_spouses']}">${format(row['num_spouses'], ',')}</td>
-          <td data-val="${row['num_events']}">${format(row['num_events'], ',')}</td>
+          <td data-val="${row['num_children']}">${fmt_num(row['num_children'])}</td>
+          <td data-val="${row['num_spouses']}">${fmt_num(row['num_spouses'])}</td>
+          <td data-val="${row['num_events']}">${fmt_num(row['num_events'])}</td>
         </tr>
       </tbody>
     </table>

@@ -2,6 +2,15 @@
 Changelog
 =========
 
+Unreleased
+==========
+
+* Add translation support, with a ``language`` option (``en`` or ``pl``). Polish is complete for
+  all generated pages, including relationship terms, month names, the 404 page, and page titles.
+  Numbers use a space as the thousands separator in Polish
+* Event type names, place types, and family relationship labels are shown translated; the values
+  used for filtering stay in English
+
 0.4.4 (2026-09-16)
 ==================
 
