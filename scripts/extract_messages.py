@@ -29,6 +29,10 @@ RUNTIME_LABELS = [
     '[Unknown]', 'Profile', 'Ancestor tree', 'Descendant tree', 'Hourglass tree',
     'Ancestry', 'Find a Grave', 'Birth name', 'Married name', 'Also Known As', 'Nickname',
     'Call Name', 'Partners', 'Married', 'Not yet born', 'Deceased',
+    # Gramps name types (gramps_data) and the steps of the relationship path (link labels)
+    'Birth Name', 'Married Name', 'Custom',
+    'mother', 'father', 'parent', 'parents', 'daughter', 'son', 'child', 'wife', 'husband',
+    'spouse', 'partner',
     # place types (Gramps standard place type names)
     'Country', 'State', 'County', 'City', 'Parish', 'Locality', 'Street', 'Province', 'Town',
     'Village', 'Hamlet', 'Farm', 'Building', 'Cemetery', 'Church', 'Region', 'Department',

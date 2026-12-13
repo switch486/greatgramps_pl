@@ -10,7 +10,9 @@ from reportlab.lib import colors
 from reportlab.lib import pagesizes
 from reportlab.lib.pagesizes import landscape
 from reportlab.lib.units import mm
+from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.pdfmetrics import stringWidth
+from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen import canvas as rl_canvas
 
 from gramps.gen.lib.eventtype import EventType
@@ -63,6 +65,53 @@ def _apply_palette(palette):
 
 
 _apply_palette(PALETTE_BW)
+
+
+# --- Fonts ------------------------------------------------------------------
+#
+# The built-in Helvetica cannot draw characters outside Windows-1252 (for example the Polish
+# ą ę ł ś ź ż ć ń). When a chart contains such characters, the bundled DejaVu Sans is used for the
+# whole chart; otherwise Helvetica is kept, so charts of plain Western names are unchanged.
+
+_FONT_DIR = Path(__file__).parent / 'fonts'
+_UNICODE_FONTS = {'GG-Sans': 'DejaVuSans.ttf', 'GG-Sans-Bold': 'DejaVuSans-Bold.ttf'}
+
+# Active fonts, set by _setup_fonts() for each chart.
+FONT, FONT_BOLD = 'Helvetica', 'Helvetica-Bold'
+
+
+def _needs_unicode(texts):
+    for text in texts:
+        try:
+            text.encode('cp1252')
+        except UnicodeEncodeError:
+            return True
+    return False
+
+
+def _register_unicode_fonts():
+    """Register the bundled TrueType fonts once. Returns False if they are not available."""
+    try:
+        for name, filename in _UNICODE_FONTS.items():
+            if name not in pdfmetrics.getRegisteredFontNames():
+                pdfmetrics.registerFont(TTFont(name, str(_FONT_DIR / filename)))
+    except Exception as exc:  # missing or unreadable font file
+        print(f'Warning: could not load the PDF font ({exc}); special characters may be missing.')
+        return False
+    return True
+
+
+def _setup_fonts(db, layouts):
+    """Choose the fonts for a chart from the names that will be drawn."""
+    global FONT, FONT_BOLD
+    names = (
+        _person_text(db, node['person'])[0]
+        for layout in layouts for node, *_rest in layout if node['person'] is not None
+    )
+    if _needs_unicode(names) and _register_unicode_fonts():
+        FONT, FONT_BOLD = 'GG-Sans', 'GG-Sans-Bold'
+    else:
+        FONT, FONT_BOLD = 'Helvetica', 'Helvetica-Bold'
 
 
 # --- Tree building ----------------------------------------------------------
@@ -146,11 +195,11 @@ def _fits_better_vertical(w, h, name):
     pad = 3.0
     max_name_pt_h = min(h * 0.38, 8.5)
     text_w_h = w - pad * 2
-    if stringWidth(name, "Helvetica-Bold", max_name_pt_h) <= text_w_h:
+    if stringWidth(name, FONT_BOLD, max_name_pt_h) <= text_w_h:
         return False  # fits horizontally at full size already
 
-    h_size = _fit_size(name, "Helvetica-Bold", max_name_pt_h, text_w_h)
-    v_size = _fit_size(name, "Helvetica-Bold", min(w * 0.38, 10.0), h - pad * 2)
+    h_size = _fit_size(name, FONT_BOLD, max_name_pt_h, text_w_h)
+    v_size = _fit_size(name, FONT_BOLD, min(w * 0.38, 10.0), h - pad * 2)
     return v_size > h_size
 
 
@@ -173,20 +222,20 @@ def _draw_box(c, x, y, w, h, gender, name, dates, center=False, vertical=False):
         c.translate(x + w / 2, y + h / 2)
         c.rotate(90)
         if dates:
-            name_size = _fit_size(name,  "Helvetica-Bold", max_name_pt, text_w)
-            date_size = _fit_size(dates, "Helvetica",      min(max_date_pt, name_size - 1), text_w)
+            name_size = _fit_size(name,  FONT_BOLD, max_name_pt, text_w)
+            date_size = _fit_size(dates, FONT,      min(max_date_pt, name_size - 1), text_w)
             block = name_size + 2 + date_size
             name_y = block / 2 - name_size * 0.8
             date_y = name_y - date_size - 2
-            c.setFont("Helvetica-Bold", name_size)
+            c.setFont(FONT_BOLD, name_size)
             c.setFillColor(C_NAME)
             c.drawCentredString(0, name_y, name)
-            c.setFont("Helvetica", date_size)
+            c.setFont(FONT, date_size)
             c.setFillColor(C_DATES)
             c.drawCentredString(0, date_y, dates)
         else:
-            name_size = _fit_size(name, "Helvetica-Bold", max_name_pt, text_w)
-            c.setFont("Helvetica-Bold", name_size)
+            name_size = _fit_size(name, FONT_BOLD, max_name_pt, text_w)
+            c.setFont(FONT_BOLD, name_size)
             c.setFillColor(C_NAME)
             c.drawCentredString(0, -name_size * 0.35, name)
         c.restoreState()
@@ -198,21 +247,21 @@ def _draw_box(c, x, y, w, h, gender, name, dates, center=False, vertical=False):
     draw_text = (lambda ty, t: c.drawCentredString(x + w / 2, ty, t)) if center else \
                 (lambda ty, t: c.drawString(x + pad, ty, t))
     if dates:
-        name_size = _fit_size(name,  "Helvetica-Bold", max_name_pt, text_w)
-        date_size = _fit_size(dates, "Helvetica",      min(max_date_pt, name_size - 1), text_w)
+        name_size = _fit_size(name,  FONT_BOLD, max_name_pt, text_w)
+        date_size = _fit_size(dates, FONT,      min(max_date_pt, name_size - 1), text_w)
         block = name_size + 2 + date_size
         name_y = y + (h + block) / 2 - name_size * 0.8
         date_y = name_y - date_size - 2
-        c.setFont("Helvetica-Bold", name_size)
+        c.setFont(FONT_BOLD, name_size)
         c.setFillColor(C_NAME)
         draw_text(name_y, name)
-        c.setFont("Helvetica", date_size)
+        c.setFont(FONT, date_size)
         c.setFillColor(C_DATES)
         draw_text(date_y, dates)
     else:
-        name_size = _fit_size(name, "Helvetica-Bold", max_name_pt, text_w)
+        name_size = _fit_size(name, FONT_BOLD, max_name_pt, text_w)
         name_y = y + h / 2 - name_size * 0.35
-        c.setFont("Helvetica-Bold", name_size)
+        c.setFont(FONT_BOLD, name_size)
         c.setFillColor(C_NAME)
         draw_text(name_y, name)
 
@@ -272,8 +321,8 @@ def _gen_label(g, labels):
 
 
 def _draw_gen_label(c, x, y, label, max_width):
-    size = _fit_size(label, "Helvetica", 5.5, max_width, min_size=3.0)
-    c.setFont("Helvetica", size)
+    size = _fit_size(label, FONT, 5.5, max_width, min_size=3.0)
+    c.setFont(FONT, size)
     c.setFillColor(C_DATES)
     c.drawString(x, y, label)
 
@@ -327,11 +376,14 @@ def _generate_landscape_pdf(db, root, tree, max_gen, output_path, color, page_si
         by = top_y - (lo + span) * usable_h + gap_y
         return bx, by, box_w, bh
 
+    layout = _layout(tree)
+    _setup_fonts(db, [layout])
+
     c = rl_canvas.Canvas(str(output_path), pagesize=(pw, ph))
 
     root_name, _ = _person_text(db, root)
     c.setTitle(f"{title} — {root_name}")
-    c.setFont("Helvetica-Bold", 11)
+    c.setFont(FONT_BOLD, 11)
     c.setFillColor(C_TITLE)
     c.drawString(margin, ph - margin - 4 * mm, f"{title} — {root_name}   ({max_gen} generations)")
 
@@ -340,7 +392,6 @@ def _generate_landscape_pdf(db, root, tree, max_gen, output_path, color, page_si
         ly = ph - margin - title_h + 1
         _draw_gen_label(c, lx, ly, _gen_label(g, labels), box_w)
 
-    layout = _layout(tree)
     rects = {id(node): rect(gen, lo, span) for node, gen, lo, span in layout}
 
     c.setStrokeColor(C_LINE)
@@ -413,11 +464,15 @@ def generate_hourglass_pdf(db, root_gid, ancestor_gen, descendant_gen, output_pa
         by = row_top - row_h + gap_row
         return bx, by, bw, bh
 
+    ancestor_layout   = _layout(ancestor_tree)
+    descendant_layout = _layout(descendant_tree)
+    _setup_fonts(db, [ancestor_layout, descendant_layout])
+
     c = rl_canvas.Canvas(str(output_path), pagesize=(pw, ph))
 
     root_name, _ = _person_text(db, root)
     c.setTitle(f"Ancestors & Descendants — {root_name}")
-    c.setFont("Helvetica-Bold", 11)
+    c.setFont(FONT_BOLD, 11)
     c.setFillColor(C_TITLE)
     c.drawCentredString(
         pw / 2, ph - margin - 4 * mm,
@@ -432,8 +487,6 @@ def generate_hourglass_pdf(db, root_gid, ancestor_gen, descendant_gen, output_pa
         row_index = root_row + g
         _draw_gen_label(c, margin, top_y - row_index * row_h - row_h / 2 + 2, _gen_label(g, DESCENDANT_LABELS), label_max_w)
 
-    ancestor_layout   = _layout(ancestor_tree)
-    descendant_layout = _layout(descendant_tree)
     ancestor_rects   = {id(n): rect(root_row - g, lo, span) for n, g, lo, span in ancestor_layout}
     descendant_rects = {id(n): rect(root_row + g, lo, span) for n, g, lo, span in descendant_layout}
 

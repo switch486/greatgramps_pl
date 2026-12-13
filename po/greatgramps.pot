@@ -121,6 +121,10 @@ msgstr ""
 msgid "Birth name"
 msgstr ""
 
+#: runtime label
+msgid "Birth Name"
+msgstr ""
+
 #: greatgramps/build.py greatgramps/templates/birthdays.pt runtime label
 msgid "Birthdays"
 msgstr ""
@@ -184,7 +188,7 @@ msgstr ""
 msgid "Centre the tree on"
 msgstr ""
 
-#: page script
+#: page script runtime label
 msgid "child"
 msgstr ""
 
@@ -239,8 +243,16 @@ msgstr ""
 msgid "Cremation"
 msgstr ""
 
+#: runtime label
+msgid "Custom"
+msgstr ""
+
 #: greatgramps/templates/census.pt greatgramps/templates/census_index.pt greatgramps/templates/event.pt greatgramps/templates/marriage.pt greatgramps/templates/person.pt
 msgid "Date"
+msgstr ""
+
+#: runtime label
+msgid "daughter"
 msgstr ""
 
 #: greatgramps/templates/ancestor_records.pt runtime label
@@ -360,6 +372,10 @@ msgid "Father"
 msgstr ""
 
 #: runtime label
+msgid "father"
+msgstr ""
+
+#: runtime label
 msgid "Feb"
 msgstr ""
 
@@ -421,6 +437,10 @@ msgstr ""
 
 #: greatgramps/templates/person.pt
 msgid "How you're related"
+msgstr ""
+
+#: runtime label
+msgid "husband"
 msgstr ""
 
 #: greatgramps/templates/cemetery_place.pt greatgramps/templates/census.pt greatgramps/templates/event.pt greatgramps/templates/events.pt greatgramps/templates/person.pt greatgramps/templates/place.pt gr
@@ -504,6 +524,10 @@ msgid "Married name"
 msgstr ""
 
 #: runtime label
+msgid "Married Name"
+msgstr ""
+
+#: runtime label
 msgid "May"
 msgstr ""
 
@@ -525,6 +549,10 @@ msgstr ""
 
 #: greatgramps/templates/ancestor_records.pt greatgramps/templates/marriage.pt
 msgid "Mother"
+msgstr ""
+
+#: runtime label
+msgid "mother"
 msgstr ""
 
 #: greatgramps/templates/census_records.pt
@@ -599,12 +627,24 @@ msgstr ""
 msgid "Page not found"
 msgstr ""
 
+#: runtime label
+msgid "parent"
+msgstr ""
+
 #: greatgramps/templates/person.pt
 msgid "Parents"
 msgstr ""
 
 #: runtime label
+msgid "parents"
+msgstr ""
+
+#: runtime label
 msgid "Parish"
+msgstr ""
+
+#: runtime label
+msgid "partner"
 msgstr ""
 
 #: greatgramps/templates/census.pt page script runtime label
@@ -743,6 +783,14 @@ msgstr ""
 msgid "Siblings"
 msgstr ""
 
+#: runtime label
+msgid "son"
+msgstr ""
+
+#: runtime label
+msgid "spouse"
+msgstr ""
+
 #: greatgramps/templates/search.pt
 msgid "Spouses"
 msgstr ""
@@ -821,6 +869,10 @@ msgstr ""
 
 #: runtime label
 msgid "Village"
+msgstr ""
+
+#: runtime label
+msgid "wife"
 msgstr ""
 
 #: greatgramps/templates/cemetery_place.pt greatgramps/templates/census_index.pt greatgramps/templates/events.pt greatgramps/templates/place.pt

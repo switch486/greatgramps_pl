@@ -10,6 +10,10 @@ Unreleased
   Numbers use a space as the thousands separator in Polish
 * Event type names, place types, and family relationship labels are shown translated; the values
   used for filtering stay in English
+* Name types (birth name, married name) and the steps of the "How you're related" path are
+  translated
+* PDF charts use the bundled DejaVu Sans font when a name has characters that Helvetica cannot
+  draw (for example the Polish ą, ę, ł, ś, ź, ż); charts of plain Western names are unchanged
 
 0.4.4 (2026-09-16)
 ==================

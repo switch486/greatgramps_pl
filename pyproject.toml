@@ -51,7 +51,7 @@ build-backend = "setuptools.build_meta"
 include = ["greatgramps*"]
 
 [tool.setuptools.package-data]
-greatgramps = ["static/*", "templates/*", "locale/*/LC_MESSAGES/*.mo"]
+greatgramps = ["static/*", "templates/*", "fonts/*", "locale/*/LC_MESSAGES/*.mo"]
 
 [dependency-groups]
 dev = [

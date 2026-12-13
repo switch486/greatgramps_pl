@@ -120,7 +120,7 @@
               <tal:block tal:condition="not step['link']">${_("you")}</tal:block>
               <tal:block tal:condition="step['link']">
                 <span class="path-arrow">${'↑' if step['direction'] == 'up' else ('↓' if step['direction'] == 'down' else '⇄')}</span>
-                ${step['link']}
+                ${_(step['link'])}
               </tal:block>
             </span>
             <tal:block tal:define="p step['person']">
@@ -129,7 +129,7 @@
               <span class="years" tal:condition="p['birth_year'] or p['death_year']">(${p['birth_year'] or '?'}–${p['death_year'] or ''})</span>
             </tal:block>
             <tal:block tal:repeat="p step['with']">
-              and
+              ${_("and")}
               <a href="${base}people/${p['gramps_id']}/"
                  tal:attributes="class 'male' if p['gender'] == 1 else ('female' if p['gender'] == 0 else None)">${p['full_name']}</a>
               <span class="years" tal:condition="p['birth_year'] or p['death_year']">(${p['birth_year'] or '?'}–${p['death_year'] or ''})</span>
