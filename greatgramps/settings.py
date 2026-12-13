@@ -37,6 +37,7 @@ class Config(BaseModel):
     nav_pages: list[NavPage] = DEFAULT_NAV_PAGES
     exclude_pages: list[ExcludablePage] = []
     site_title: str = 'Family tree'
+    start_title: str | None = None
     site_root: str = '/'
     language: str = 'en'
 

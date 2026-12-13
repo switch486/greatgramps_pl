@@ -62,6 +62,9 @@ Relative paths are resolved relative to the config file's directory.
    * - ``site_title``
      - no
      - ``Family tree``
+   * - ``start_title``
+     - no
+     - ``site_title``
    * - ``site_root``
      - no
      - ``/``
@@ -178,6 +181,16 @@ Title used in the HTML ``<title>`` and the ``<h1>`` on the top-level index page.
 .. code-block:: yaml
 
     site_title: The Nuttall Family
+
+``start_title``
+---------------
+
+Title of the top-level page that lists the root people, used in its HTML ``<title>`` and ``<h1>``.
+Defaults to ``site_title``. Other pages keep using ``site_title``:
+
+.. code-block:: yaml
+
+    start_title: Choose an ancestor
 
 ``language``
 ------------

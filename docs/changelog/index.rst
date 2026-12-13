@@ -10,6 +10,8 @@ Unreleased
   Numbers use a space as the thousands separator in Polish
 * Event type names, place types, and family relationship labels are shown translated; the values
   used for filtering stay in English
+* Add an optional ``start_title`` setting for the title of the top-level page that lists the root
+  people
 * Name types (birth name, married name) and the steps of the "How you're related" path are
   translated
 * PDF charts use the bundled DejaVu Sans font when a name has characters that Helvetica cannot
